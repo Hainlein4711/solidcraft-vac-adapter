@@ -1,0 +1,314 @@
+{
+  "id": "vac-adapter",
+  "name": "Vac Adapter",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric vacuum and dust-extraction adapters: couplers, reducers, wall flanges, and printable blast gates.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "vac-adapter.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Vac Adapter",
+        "entries": ["coupler", "flange", "blast-gate"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "coupler",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Vacuum Hose Coupler / Reducer",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "preset_a": {
+              "type": "string",
+              "title": "End A preset",
+              "default": "vac-35",
+              "oneOf": [
+                { "const": "custom", "title": "Custom diameter" },
+                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
+                { "const": "vac-32", "title": "32 mm vacuum hose" },
+                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
+                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
+                { "const": "vac-38", "title": "38 mm shop vac" },
+                { "const": "shopvac-50", "title": "50 mm shop vac" },
+                { "const": "dust-100", "title": "100 mm dust port" }
+              ]
+            },
+            "diameter_a": {
+              "type": "number",
+              "title": "End A custom diameter (mm)",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 200.0
+            },
+            "fit_a": {
+              "type": "string",
+              "title": "End A fit",
+              "default": "outer",
+              "oneOf": [
+                { "const": "outer", "title": "Outer (hose slides over adapter)" },
+                { "const": "inner", "title": "Inner (hose inserts into adapter)" }
+              ]
+            },
+            "preset_b": {
+              "type": "string",
+              "title": "End B preset",
+              "default": "shopvac-50",
+              "oneOf": [
+                { "const": "custom", "title": "Custom diameter" },
+                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
+                { "const": "vac-32", "title": "32 mm vacuum hose" },
+                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
+                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
+                { "const": "vac-38", "title": "38 mm shop vac" },
+                { "const": "shopvac-50", "title": "50 mm shop vac" },
+                { "const": "dust-100", "title": "100 mm dust port" }
+              ]
+            },
+            "diameter_b": {
+              "type": "number",
+              "title": "End B custom diameter (mm)",
+              "default": 50.0,
+              "minimum": 10.0,
+              "maximum": 200.0
+            },
+            "fit_b": {
+              "type": "string",
+              "title": "End B fit",
+              "default": "outer",
+              "oneOf": [
+                { "const": "outer", "title": "Outer (hose slides over adapter)" },
+                { "const": "inner", "title": "Inner (hose inserts into adapter)" }
+              ]
+            },
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length (mm)",
+              "default": 35.0,
+              "minimum": 12.0,
+              "maximum": 120.0
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness (mm)",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 10.0
+            },
+            "taper": {
+              "type": "number",
+              "title": "Slip taper (mm)",
+              "default": 0.5,
+              "minimum": 0.0,
+              "maximum": 3.0
+            },
+            "collar": {
+              "type": "boolean",
+              "title": "Center grip collar",
+              "default": true
+            },
+            "collar_width": {
+              "type": "number",
+              "title": "Collar width (mm)",
+              "default": 6.0,
+              "minimum": 2.0,
+              "maximum": 30.0
+            },
+            "collar_rim": {
+              "type": "number",
+              "title": "Collar radial rim (mm)",
+              "default": 3.0,
+              "minimum": 1.0,
+              "maximum": 15.0
+            }
+          }
+        }
+      },
+      {
+        "name": "flange",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Wall / Enclosure Hose Flange",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "title": "Hose preset",
+              "default": "vac-35",
+              "oneOf": [
+                { "const": "custom", "title": "Custom diameter" },
+                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
+                { "const": "vac-32", "title": "32 mm vacuum hose" },
+                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
+                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
+                { "const": "vac-38", "title": "38 mm shop vac" },
+                { "const": "shopvac-50", "title": "50 mm shop vac" },
+                { "const": "dust-100", "title": "100 mm dust port" }
+              ]
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Custom diameter (mm)",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 200.0
+            },
+            "fit": {
+              "type": "string",
+              "title": "Hose fit",
+              "default": "outer",
+              "oneOf": [
+                { "const": "outer", "title": "Outer (hose slides over flange)" },
+                { "const": "inner", "title": "Inner (hose inserts into flange)" }
+              ]
+            },
+            "shape": {
+              "type": "string",
+              "title": "Plate shape",
+              "default": "round",
+              "oneOf": [
+                { "const": "round", "title": "Round" },
+                { "const": "square", "title": "Square" }
+              ]
+            },
+            "plate_size": {
+              "type": "number",
+              "title": "Plate size (mm, 0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 300.0
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Plate thickness (mm)",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 15.0
+            },
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length (mm)",
+              "default": 30.0,
+              "minimum": 10.0,
+              "maximum": 120.0
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness (mm)",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 10.0
+            },
+            "taper": {
+              "type": "number",
+              "title": "Slip taper (mm)",
+              "default": 0.4,
+              "minimum": 0.0,
+              "maximum": 3.0
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Mounting hole diameter (mm, 0 = none)",
+              "default": 4.5,
+              "minimum": 0.0,
+              "maximum": 14.0
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink mounting holes",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "blast-gate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Dust Extraction Blast Gate",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "title": "Hose preset",
+              "default": "shopvac-50",
+              "oneOf": [
+                { "const": "custom", "title": "Custom diameter" },
+                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
+                { "const": "vac-32", "title": "32 mm vacuum hose" },
+                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
+                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
+                { "const": "vac-38", "title": "38 mm shop vac" },
+                { "const": "shopvac-50", "title": "50 mm shop vac" },
+                { "const": "dust-100", "title": "100 mm dust port" }
+              ]
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Custom diameter (mm)",
+              "default": 50.0,
+              "minimum": 20.0,
+              "maximum": 150.0
+            },
+            "fit": {
+              "type": "string",
+              "title": "Hose fit",
+              "default": "outer",
+              "oneOf": [
+                { "const": "outer", "title": "Outer (hose slides over port)" },
+                { "const": "inner", "title": "Inner (hose inserts into port)" }
+              ]
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness (mm)",
+              "default": 2.6,
+              "minimum": 1.6,
+              "maximum": 8.0
+            },
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length (mm)",
+              "default": 28.0,
+              "minimum": 15.0,
+              "maximum": 80.0
+            },
+            "gate_thickness": {
+              "type": "number",
+              "title": "Paddle thickness (mm)",
+              "default": 4.0,
+              "minimum": 2.4,
+              "maximum": 8.0
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Slide clearance (mm)",
+              "default": 0.35,
+              "minimum": 0.1,
+              "maximum": 1.0
+            },
+            "mount_holes": {
+              "type": "boolean",
+              "title": "Corner mounting holes",
+              "default": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-vac-adapter"
+  }
+}

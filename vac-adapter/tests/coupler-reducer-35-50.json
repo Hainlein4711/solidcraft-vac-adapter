@@ -1,0 +1,14 @@
+{
+  "entry": "coupler",
+  "params": {
+    "preset_a": "vac-35",
+    "fit_a": "outer",
+    "preset_b": "shopvac-50",
+    "fit_b": "inner"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entry": "coupler",
+  "params": {
+    "preset_a": "custom",
+    "diameter_a": 10.0,
+    "wall": 4.0
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

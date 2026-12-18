@@ -1,0 +1,114 @@
+#![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+
+mod blast_gate;
+mod common;
+mod coupler;
+mod flange;
+mod presets;
+
+#[cfg(target_arch = "wasm32")]
+mod component {
+    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+
+    use craft::plugin::commands;
+    use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::entry::Guest;
+    use serde_json::{Value, json};
+
+    use crate::blast_gate;
+    use crate::common::{self, PlanError, Step};
+    use crate::coupler;
+    use crate::flange;
+
+    struct Plugin;
+
+    impl Guest for Plugin {
+        fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            let params: Value =
+                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
+            match entry.as_str() {
+                "coupler" => run_coupler(&params),
+                "flange" => run_flange(&params),
+                "blast-gate" => run_blast_gate(&params),
+                other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            }
+        }
+    }
+
+    fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
+        let mut names: Vec<String> = fallbacks.iter().map(|s| (*s).to_string()).collect();
+        for step in steps {
+            let mut call = step.params.clone();
+            if !step.creates
+                && let Some(target) = names.get(step.part)
+            {
+                call["targets"] = json!([target]);
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.creates
+                && let Some(slot) = names.get_mut(step.part)
+            {
+                *slot = created(&reply, slot);
+            }
+        }
+        Ok(names)
+    }
+
+    fn run_coupler(params: &Value) -> Result<String, PluginError> {
+        let r = coupler::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&coupler::steps(&r, origin), &[coupler::BODY])?;
+        Ok(coupler::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_flange(params: &Value) -> Result<String, PluginError> {
+        let r = flange::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&flange::steps(&r, origin), &[flange::BODY])?;
+        Ok(flange::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_blast_gate(params: &Value) -> Result<String, PluginError> {
+        let r = blast_gate::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(
+            &blast_gate::steps(&r, origin),
+            &[blast_gate::HOUSING, blast_gate::PADDLE],
+        )?;
+        Ok(blast_gate::reply(&r, &names[0], &names[1]).to_string())
+    }
+
+    fn created(reply: &str, fallback: &str) -> String {
+        serde_json::from_str::<Value>(reply)
+            .ok()
+            .and_then(|v| {
+                v.get("created_bodies")?
+                    .get(0)?
+                    .as_str()
+                    .map(str::to_string)
+            })
+            .unwrap_or_else(|| fallback.to_string())
+    }
+
+    fn parse(text: &str) -> Result<Value, PluginError> {
+        serde_json::from_str(text).map_err(|e| invalid("reply", e.to_string()))
+    }
+
+    fn from_plan(e: PlanError) -> PluginError {
+        match e {
+            PlanError::Field { field, reason } => invalid(field, reason),
+        }
+    }
+
+    fn invalid(field: &str, reason: impl Into<String>) -> PluginError {
+        PluginError::InvalidInput(FieldFailure {
+            field: field.into(),
+            reason: reason.into(),
+        })
+    }
+
+    export!(Plugin);
+}

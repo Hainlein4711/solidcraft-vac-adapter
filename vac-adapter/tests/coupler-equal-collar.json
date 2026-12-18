@@ -1,0 +1,14 @@
+{
+  "entry": "coupler",
+  "params": {
+    "preset_a": "festool-d27",
+    "preset_b": "festool-d36",
+    "collar": true,
+    "collar_rim": 4.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

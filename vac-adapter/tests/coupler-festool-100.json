@@ -1,0 +1,15 @@
+{
+  "entry": "coupler",
+  "params": {
+    "preset_a": "dust-100",
+    "fit_a": "inner",
+    "preset_b": "shopvac-50",
+    "fit_b": "outer",
+    "collar": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

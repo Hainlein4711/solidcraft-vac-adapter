@@ -1,0 +1,14 @@
+{
+  "entry": "flange",
+  "params": {
+    "preset": "shopvac-50",
+    "shape": "square",
+    "fit": "inner",
+    "countersink": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

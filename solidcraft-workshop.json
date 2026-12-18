@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "vac-adapter",
+  "name": "Vac Adapter",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric vacuum and dust-extraction adapters: couplers, reducers, wall flanges, and printable blast gates with Festool, Karcher, Makita & 100 mm presets.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "vacuum",
+    "dust-collection",
+    "adapter",
+    "reducer",
+    "flange",
+    "blast-gate",
+    "workshop",
+    "3d-printing",
+    "hose"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "vac-adapter-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/coupler-reducer.png",
+      "role": "image"
+    },
+    {
+      "path": "images/coupler-collar.png",
+      "role": "image"
+    },
+    {
+      "path": "images/coupler-dust-100.png",
+      "role": "image"
+    },
+    {
+      "path": "images/flange-round.png",
+      "role": "image"
+    },
+    {
+      "path": "images/flange-square.png",
+      "role": "image"
+    },
+    {
+      "path": "images/blast-gate.png",
+      "role": "image"
+    }
+  ]
+}

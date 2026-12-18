@@ -1,0 +1,13 @@
+{
+  "entry": "flange",
+  "params": {
+    "preset": "vac-35",
+    "shape": "round",
+    "countersink": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}
