@@ -1,0 +1,5 @@
+{
+  "entry": "y-splitter",
+  "params": { "branch_angle": 50.0 },
+  "expect": { "error": "invalid_input", "message": "must be between 25 and 45" }
+}

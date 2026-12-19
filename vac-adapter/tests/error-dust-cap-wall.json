@@ -1,0 +1,5 @@
+{
+  "entry": "dust-cap",
+  "params": { "preset": "custom", "diameter": 10.0, "fit": "outer", "wall": 4.0 },
+  "expect": { "error": "invalid_input", "message": "too narrow an interior bore" }
+}

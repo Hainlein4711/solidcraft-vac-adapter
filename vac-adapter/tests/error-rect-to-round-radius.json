@@ -1,0 +1,5 @@
+{
+  "entry": "rect-to-round",
+  "params": { "port_width": 100.0, "port_height": 30.0, "corner_radius": 20.0 },
+  "expect": { "error": "invalid_input", "message": "at most 14.5 mm" }
+}

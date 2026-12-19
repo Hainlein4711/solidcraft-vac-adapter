@@ -1,0 +1,5 @@
+{
+  "entry": "blast-gate",
+  "params": { "preset": "custom", "diameter": 20.0, "wall": 8.0 },
+  "expect": { "error": "invalid_input", "message": "too narrow a bore" }
+}

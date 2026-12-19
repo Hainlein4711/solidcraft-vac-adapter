@@ -1,0 +1,5 @@
+{
+  "entry": "y-splitter",
+  "params": { "main_preset": "shopvac-63", "branch_preset": "shopvac-50", "branch_angle": 45.0 },
+  "expect": { "model": { "body_count": 1 } }
+}

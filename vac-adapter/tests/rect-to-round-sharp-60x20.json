@@ -1,0 +1,9 @@
+{
+  "entry": "rect-to-round",
+  "params": { "port_width": 60.0, "port_height": 20.0, "port_fit": "outer", "corner_radius": 0.0, "hose_preset": "vac-35", "hose_fit": "inner", "transition_length": 40.0 },
+  "expect": {
+    "reply": { "result": { "transition_length": 40.0, "wall_angle_deg": 16.3, "support_free": true, "total_height": 105.0 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 33537 } },
+    "tolerance": 0.001
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "entry": "rect-to-round",
+  "params": { "port_width": 100.0, "port_height": 30.0, "transition_length": 15.0 },
+  "expect": {
+    "reply": { "result": { "transition_length": 15.0, "wall_angle_deg": 62.6, "support_free": false } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 38590 } },
+    "tolerance": 0.001
+  }
+}

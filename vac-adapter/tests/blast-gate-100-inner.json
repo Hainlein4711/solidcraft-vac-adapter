@@ -1,0 +1,5 @@
+{
+  "entry": "blast-gate",
+  "params": { "preset": "dust-100", "fit": "inner", "clearance": 1.0, "mount_holes": false },
+  "expect": { "model": { "body_count": 2 } }
+}

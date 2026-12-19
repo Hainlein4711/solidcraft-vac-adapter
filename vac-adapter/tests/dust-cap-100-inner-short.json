@@ -1,0 +1,5 @@
+{
+  "entry": "dust-cap",
+  "params": { "preset": "dust-100", "fit": "inner", "sleeve_length": 10.0, "pull_tab": false },
+  "expect": { "model": { "body_count": 1 } }
+}

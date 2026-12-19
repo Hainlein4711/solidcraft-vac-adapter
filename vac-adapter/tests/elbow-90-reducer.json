@@ -1,0 +1,5 @@
+{
+  "entry": "elbow",
+  "params": { "preset_a": "shopvac-50", "preset_b": "vac-35", "fit_b": "inner", "angle": "90" },
+  "expect": { "model": { "body_count": 1 } }
+}

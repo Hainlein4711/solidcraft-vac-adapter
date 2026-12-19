@@ -7,6 +7,7 @@ mod dust_cap;
 mod elbow;
 mod flange;
 mod presets;
+mod rect_to_round;
 mod y_splitter;
 
 #[cfg(target_arch = "wasm32")]
@@ -24,6 +25,7 @@ mod component {
     use crate::dust_cap;
     use crate::elbow;
     use crate::flange;
+    use crate::rect_to_round;
     use crate::y_splitter;
 
     struct Plugin;
@@ -39,6 +41,7 @@ mod component {
                 "dust-cap" => run_dust_cap(&params),
                 "elbow" => run_elbow(&params),
                 "y-splitter" => run_y_splitter(&params),
+                "rect-to-round" => run_rect_to_round(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -46,14 +49,21 @@ mod component {
 
     fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
         let mut names: Vec<String> = fallbacks.iter().map(|s| (*s).to_string()).collect();
+        let mut sketches: Vec<Value> = Vec::new();
         for step in steps {
             let mut call = step.params.clone();
+            common::resolve_sketch_refs(&mut call, &sketches).map_err(from_plan)?;
             if !step.creates
                 && let Some(target) = names.get(step.part)
             {
                 call["targets"] = json!([target]);
             }
             let reply = commands::run(step.command, &call.to_string())?;
+            if step.command == common::SKETCH_CREATE {
+                let id = common::sketch_id(&parse(&reply)?)
+                    .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
+                sketches.push(id);
+            }
             if step.creates
                 && let Some(slot) = names.get_mut(step.part)
             {
@@ -112,6 +122,14 @@ mod component {
         let origin = common::origin_x(&measure);
         let names = run_steps(&y_splitter::steps(&r, origin), &[y_splitter::BODY])?;
         Ok(y_splitter::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_rect_to_round(params: &Value) -> Result<String, PluginError> {
+        let r = rect_to_round::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&rect_to_round::steps(&r, origin), &[rect_to_round::BODY])?;
+        Ok(rect_to_round::reply(&r, &names[0]).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

@@ -1,0 +1,5 @@
+{
+  "entry": "elbow",
+  "params": { "angle": "60" },
+  "expect": { "error": "invalid_input", "message": "must be one of: 45, 90" }
+}

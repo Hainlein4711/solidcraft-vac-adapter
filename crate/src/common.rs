@@ -209,3 +209,93 @@ pub fn cone_axis_step(
         creates: false,
     }
 }
+
+/// `part` of a step that acts on no body (a sketch command): the runner adds no `targets`.
+pub const NO_BODY: usize = usize::MAX;
+
+/// The command whose reply gives the id later steps refer to with [`sketch_ref`].
+pub const SKETCH_CREATE: &str = "sketch.create";
+
+const SKETCH_REF: &str = "$sketch";
+
+/// A placeholder for the id of the `index`-th sketch this entry creates (counted from 0).
+pub fn sketch_ref(index: usize) -> Value {
+    json!({ SKETCH_REF: index })
+}
+
+/// The sketch id in a `sketch.create` reply.
+pub fn sketch_id(reply: &Value) -> Option<Value> {
+    match reply.get("sketch")? {
+        id @ (Value::Number(_) | Value::String(_)) => Some(id.clone()),
+        _ => None,
+    }
+}
+
+/// Replaces every [`sketch_ref`] placeholder in `params` with the id of that sketch.
+pub fn resolve_sketch_refs(params: &mut Value, sketches: &[Value]) -> Result<(), PlanError> {
+    let wanted = params
+        .as_object()
+        .filter(|o| o.len() == 1)
+        .and_then(|o| o.get(SKETCH_REF))
+        .map(|v| v.as_u64().and_then(|i| usize::try_from(i).ok()));
+    match wanted {
+        Some(index) => {
+            let id = index
+                .and_then(|i| sketches.get(i))
+                .ok_or_else(|| field("sketch", "refers to a sketch this entry has not made"))?;
+            *params = id.clone();
+            Ok(())
+        }
+        None => match params {
+            Value::Array(items) => items
+                .iter_mut()
+                .try_for_each(|v| resolve_sketch_refs(v, sketches)),
+            Value::Object(map) => map
+                .values_mut()
+                .try_for_each(|v| resolve_sketch_refs(v, sketches)),
+            _ => Ok(()),
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sketch_refs_are_replaced_with_created_ids() {
+        let mut params = json!({
+            "sections": [{"sketch": sketch_ref(0)}, {"sketch": sketch_ref(1)}],
+            "distance": 5.0,
+        });
+        resolve_sketch_refs(&mut params, &[json!(4), json!(7)]).unwrap();
+        assert_eq!(
+            params,
+            json!({"sections": [{"sketch": 4}, {"sketch": 7}], "distance": 5.0})
+        );
+    }
+
+    #[test]
+    fn a_ref_to_a_sketch_not_yet_made_is_an_error() {
+        let mut params = json!({"sketch": sketch_ref(2)});
+        let err = resolve_sketch_refs(&mut params, &[json!(1)]).unwrap_err();
+        assert!(matches!(err, PlanError::Field { field: "sketch", .. }));
+    }
+
+    #[test]
+    fn params_without_refs_are_unchanged() {
+        let before = json!({"diameter": 35.0, "base": [1.0, 2.0, 0.0], "body_name": "x"});
+        let mut params = before.clone();
+        resolve_sketch_refs(&mut params, &[]).unwrap();
+        assert_eq!(params, before);
+    }
+
+    #[test]
+    fn sketch_id_is_read_from_the_reply() {
+        assert_eq!(sketch_id(&json!({"sketch": 3, "name": "Sketch2"})), Some(json!(3)));
+        assert_eq!(sketch_id(&json!({"sketch": "Sketch2"})), Some(json!("Sketch2")));
+        assert_eq!(sketch_id(&json!({"name": "Sketch2"})), None);
+        assert_eq!(sketch_id(&json!({"sketch": null})), None);
+        assert_eq!(sketch_id(&json!([1, 2])), None);
+    }
+}
