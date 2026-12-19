@@ -53,6 +53,18 @@
     {
       "path": "images/blast-gate.png",
       "role": "image"
+    },
+    {
+      "path": "images/elbow.png",
+      "role": "image"
+    },
+    {
+      "path": "images/y-splitter.png",
+      "role": "image"
+    },
+    {
+      "path": "images/dust-cap.png",
+      "role": "image"
     }
   ]
 }
