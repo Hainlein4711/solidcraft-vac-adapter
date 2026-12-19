@@ -18,9 +18,16 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 | Tool | Description |
 |---|---|
-| `vac-adapter.coupler` | Tapered round-to-round hose coupler / reducer with presets (`Festool D27/D36`, `32`, `35`, `38`, `50`, `100 mm`, or custom), outer/inner fit selection, optional center grip collar, and support-free 45° transitions. |
+| `vac-adapter.coupler` | Tapered round-to-round hose coupler / reducer with presets (`Festool D27/D36`, `Makita 28`, `32`, `35`, `38`, `HT-40`, `50`, `63.5`, `100 mm`, or custom), outer/inner fit selection, optional center grip collar, and support-free 45° transitions. |
+| `vac-adapter.elbow` | Parametric `45°` or `90°` mitered hose elbow with independent port presets and fits. |
+| `vac-adapter.y-splitter` | 1-to-2 dust-extraction Y-splitter (`25°`–`45°`) printable upright without supports. |
+| `vac-adapter.dust-cap` | Tapered blind cap or plug for unused dust ports with optional pull-tab handle. |
 | `vac-adapter.flange` | Round or square hose mounting flange with 4 bolt holes, optional 90° countersinks, 45° base reinforcement flare, and tapered hose spigot. |
 | `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
+
+## Feedback
+
+Found a bug or missing a hose preset? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-vac-adapter/issues).
 
 ## Build & Test
 

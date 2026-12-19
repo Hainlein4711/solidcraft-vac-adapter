@@ -158,15 +158,53 @@ pub fn cone_step(
     height: f64,
     op: &str,
 ) -> Step {
+    cone_axis_step(part, base, diameter, top_diameter, height, None, op)
+}
+
+pub fn cylinder_axis_step(
+    part: usize,
+    base: [f64; 3],
+    diameter: f64,
+    height: f64,
+    axis: [f64; 3],
+    op: &str,
+) -> Step {
     Step {
-        command: "solid.cone",
+        command: "solid.cylinder",
         params: json!({
             "base": base.map(round),
             "diameter": round(diameter),
-            "top_diameter": round(top_diameter),
             "height": round(height),
+            "axis": axis.map(round),
             "operation": op,
         }),
+        part,
+        creates: false,
+    }
+}
+
+pub fn cone_axis_step(
+    part: usize,
+    base: [f64; 3],
+    diameter: f64,
+    top_diameter: f64,
+    height: f64,
+    axis: Option<[f64; 3]>,
+    op: &str,
+) -> Step {
+    let mut params = json!({
+        "base": base.map(round),
+        "diameter": round(diameter),
+        "top_diameter": round(top_diameter),
+        "height": round(height),
+        "operation": op,
+    });
+    if let Some(ax) = axis {
+        params["axis"] = json!(ax.map(round));
+    }
+    Step {
+        command: "solid.cone",
+        params,
         part,
         creates: false,
     }

@@ -3,8 +3,11 @@
 mod blast_gate;
 mod common;
 mod coupler;
+mod dust_cap;
+mod elbow;
 mod flange;
 mod presets;
+mod y_splitter;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
@@ -18,7 +21,10 @@ mod component {
     use crate::blast_gate;
     use crate::common::{self, PlanError, Step};
     use crate::coupler;
+    use crate::dust_cap;
+    use crate::elbow;
     use crate::flange;
+    use crate::y_splitter;
 
     struct Plugin;
 
@@ -30,6 +36,9 @@ mod component {
                 "coupler" => run_coupler(&params),
                 "flange" => run_flange(&params),
                 "blast-gate" => run_blast_gate(&params),
+                "dust-cap" => run_dust_cap(&params),
+                "elbow" => run_elbow(&params),
+                "y-splitter" => run_y_splitter(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -79,6 +88,30 @@ mod component {
             &[blast_gate::HOUSING, blast_gate::PADDLE],
         )?;
         Ok(blast_gate::reply(&r, &names[0], &names[1]).to_string())
+    }
+
+    fn run_dust_cap(params: &Value) -> Result<String, PluginError> {
+        let r = dust_cap::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&dust_cap::steps(&r, origin), &[dust_cap::BODY])?;
+        Ok(dust_cap::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_elbow(params: &Value) -> Result<String, PluginError> {
+        let r = elbow::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&elbow::steps(&r, origin), &[elbow::BODY])?;
+        Ok(elbow::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_y_splitter(params: &Value) -> Result<String, PluginError> {
+        let r = y_splitter::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&y_splitter::steps(&r, origin), &[y_splitter::BODY])?;
+        Ok(y_splitter::reply(&r, &names[0]).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

@@ -3,10 +3,10 @@
   "id": "vac-adapter",
   "name": "Vac Adapter",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric vacuum and dust-extraction adapters: couplers, reducers, wall flanges, and printable blast gates with Festool, Karcher, Makita & 100 mm presets.",
+  "summary": "Parametric vacuum & dust-extraction adapters: couplers, 45°/90° elbows, Y-splitters, dust caps, wall flanges & blast gates.",
   "description": "README.md",
   "category": "tools",
   "tags": [
@@ -23,7 +23,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "vac-adapter-0.1.0.zip",
+      "asset": "vac-adapter-0.2.0.zip",
       "role": "package"
     },
     {

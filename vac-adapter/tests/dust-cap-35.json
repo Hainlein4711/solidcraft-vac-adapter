@@ -1,0 +1,5 @@
+{
+  "entry": "dust-cap",
+  "params": { "preset": "vac-35", "pull_tab": true },
+  "expect": { "model": { "body_count": 1 } }
+}

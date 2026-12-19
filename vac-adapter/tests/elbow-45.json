@@ -1,0 +1,5 @@
+{
+  "entry": "elbow",
+  "params": { "preset_a": "vac-35", "preset_b": "vac-35", "angle": "45" },
+  "expect": { "model": { "body_count": 1 } }
+}
