@@ -56,6 +56,12 @@ The reply names the body and gives `transition_length`, `wall_angle_deg` (the st
 |---|---|---|
 | ![Hose elbow](images/elbow.png) | ![Y-splitter](images/y-splitter.png) | ![Dust cap](images/dust-cap.png) |
 
+## Works well with
+
+- **[Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets)** — Clamp hoses and dust pipes to benches or walls using parametric U-saddles.
+- **[Wall Mounts](https://workshop.solidcraft.io/plugin/hainlein/wall-mounts)** — Hang spare nozzles, adapters, and blast gates on SKÅDIS, openGrid, or French cleats.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Add hose barbs, printable chamfers, and test tolerances for snug press fits.
+
 ## Feedback
 
 Found a bug or missing a hose preset? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-vac-adapter/issues). Every comment is read and answered.
