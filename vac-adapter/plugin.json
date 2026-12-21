@@ -1,11 +1,13 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "min_host_version": "0.68.0",
   "description": "Parametric vacuum and dust-extraction adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, and printable blast gates.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "user-storage@0.1",
+    "storage@0.1"
   ],
   "runtime": {
     "module": "vac-adapter.wasm",
@@ -33,7 +35,8 @@
           "rect-to-round",
           "flange",
           "blast-gate",
-          "dust-cap"
+          "dust-cap",
+          "save-defaults"
         ],
         "icon": "icons/vac-adapter.svg"
       }
@@ -97,7 +100,8 @@
                   "title": "100 mm dust port"
                 }
               ],
-              "x-solidcraft-section": "End A"
+              "x-solidcraft-section": "End A",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "diameter_a": {
               "type": "number",
@@ -118,13 +122,16 @@
               "oneOf": [
                 {
                   "const": "outer",
-                  "title": "Outer (hose slides over adapter)"
+                  "title": "Outer (hose slides over adapter)",
+                  "x-solidcraft-image": "choices/fit-outer.png"
                 },
                 {
                   "const": "inner",
-                  "title": "Inner (hose inserts into adapter)"
+                  "title": "Inner (hose inserts into adapter)",
+                  "x-solidcraft-image": "choices/fit-inner.png"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "preset_b": {
               "type": "string",
@@ -197,11 +204,13 @@
               "oneOf": [
                 {
                   "const": "outer",
-                  "title": "Outer (hose slides over adapter)"
+                  "title": "Outer (hose slides over adapter)",
+                  "x-solidcraft-image": "choices/fit-outer.png"
                 },
                 {
                   "const": "inner",
-                  "title": "Inner (hose inserts into adapter)"
+                  "title": "Inner (hose inserts into adapter)",
+                  "x-solidcraft-image": "choices/fit-inner.png"
                 }
               ]
             },
@@ -220,7 +229,8 @@
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "taper": {
               "type": "number",
@@ -398,7 +408,8 @@
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "taper": {
               "type": "number",
@@ -521,7 +532,8 @@
               "minimum": 1.6,
               "maximum": 8.0,
               "x-solidcraft-section": "Housing & paddle",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "sleeve_length": {
               "type": "number",
@@ -545,7 +557,8 @@
               "default": 0.35,
               "minimum": 0.1,
               "maximum": 1.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "mount_holes": {
               "type": "boolean",
@@ -660,7 +673,8 @@
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "taper": {
               "type": "number",
@@ -739,7 +753,8 @@
                   "title": "100 mm dust port"
                 }
               ],
-              "x-solidcraft-section": "Lower port"
+              "x-solidcraft-section": "Lower port",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "diameter_a": {
               "type": "number",
@@ -762,7 +777,8 @@
                   "const": "inner",
                   "title": "Inner (hose inserts in)"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "preset_b": {
               "type": "string",
@@ -846,11 +862,13 @@
               "oneOf": [
                 {
                   "const": "45",
-                  "title": "45° (support-free upright)"
+                  "title": "45° (support-free upright)",
+                  "x-solidcraft-image": "choices/elbow-45.png"
                 },
                 {
                   "const": "90",
-                  "title": "90° elbow"
+                  "title": "90° elbow",
+                  "x-solidcraft-image": "choices/elbow-90.png"
                 }
               ],
               "x-solidcraft-section": "Bend & wall"
@@ -869,7 +887,8 @@
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             },
             "taper": {
               "type": "number",
@@ -1066,7 +1085,8 @@
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Y-Splitter",
@@ -1232,15 +1252,54 @@
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Port Transition",
           "x-solidcraft-icon": "icons/rect-to-round.svg",
           "x-solidcraft-sections": "collapsible"
         }
+      },
+      {
+        "name": "save-defaults",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Save Vacuum Defaults",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Save User Defaults",
+          "x-solidcraft-icon": "icons/save-defaults.svg",
+          "properties": {
+            "wall": {
+              "type": "number",
+              "title": "Default wall",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 8.0,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Default fit clearance",
+              "default": 0.2,
+              "minimum": -0.5,
+              "maximum": 1.5,
+              "unit": "mm"
+            },
+            "custom_hose_mm": {
+              "type": "number",
+              "title": "Custom hose diameter",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 200.0,
+              "unit": "mm"
+            }
+          }
+        }
       }
-    ]
+    ],
+    "data_format": 1
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-vac-adapter"

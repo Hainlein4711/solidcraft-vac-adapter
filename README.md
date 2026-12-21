@@ -27,6 +27,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `vac-adapter.dust-cap` | Tapered blind cap or plug for unused dust ports with optional pull-tab handle. |
 | `vac-adapter.flange` | Round or square hose mounting flange with 4 bolt holes, optional 90° countersinks, 45° base reinforcement flare, and tapered hose spigot. |
 | `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
+| `vac-adapter.save-defaults` | **Save Defaults** | Stores your preferred wall thickness, fit clearance, and custom hose diameter in SolidCraft user storage. |
 
 ### Rectangular-to-round transition
 

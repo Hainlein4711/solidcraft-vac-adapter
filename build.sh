@@ -9,5 +9,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/vac_adapter
 "$CLI" plugin check vac-adapter
 "$CLI" plugin test vac-adapter --require-cases
 rm -f vac-adapter.zip
-(cd vac-adapter && zip -rq ../vac-adapter.zip plugin.json vac-adapter.wasm icons)
+(cd vac-adapter && zip -rq ../vac-adapter.zip plugin.json vac-adapter.wasm icons choices)
 echo "done: vac-adapter.zip"
