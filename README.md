@@ -4,6 +4,8 @@
 
 Parametric vacuum and dust-extraction adapters for [SolidCraft](https://solidcraft.io/): tapered hose couplers and reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, round and square wall/enclosure flanges, and printable two-piece blast gates. Built as exact native geometry in clean-room Rust/WebAssembly.
 
+**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+
 ## Install
 
 1. **SolidCraft Workshop:** Open Vac Adapter on [SolidCraft Workshop](https://workshop.solidcraft.io) and click **Open in SolidCraft**.
@@ -56,7 +58,7 @@ The reply names the body and gives `transition_length`, `wall_angle_deg` (the st
 
 ## Feedback
 
-Found a bug or missing a hose preset? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-vac-adapter/issues).
+Found a bug or missing a hose preset? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-vac-adapter/issues). Every comment is read and answered.
 
 ## Build & Test
 

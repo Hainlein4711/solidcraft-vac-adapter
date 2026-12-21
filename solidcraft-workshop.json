@@ -3,10 +3,10 @@
   "id": "vac-adapter",
   "name": "Vac Adapter",
   "kind": "plugin",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric vacuum & dust-extraction adapters: couplers, rect-to-round transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges & blast gates.",
+  "summary": "Connect any vacuum or dust extractor to any tool: hose couplers and reducers with brand presets, rect-to-round ports, elbows, Y-splitters, flanges, blast gates.",
   "description": "README.md",
   "category": "tools",
   "tags": [
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "vac-adapter-0.3.0.zip",
+      "asset": "vac-adapter-0.3.1.zip",
       "role": "package"
     },
     {
