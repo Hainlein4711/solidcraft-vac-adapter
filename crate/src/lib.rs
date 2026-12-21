@@ -34,7 +34,7 @@ mod component {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
+            let result = match entry.as_str() {
                 "coupler" => run_coupler(&params),
                 "flange" => run_flange(&params),
                 "blast-gate" => run_blast_gate(&params),
@@ -43,7 +43,11 @@ mod component {
                 "y-splitter" => run_y_splitter(&params),
                 "rect-to-round" => run_rect_to_round(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            };
+            if result.is_ok() {
+                let _ = commands::run("view.fit", "{}");
             }
+            result
         }
     }
 

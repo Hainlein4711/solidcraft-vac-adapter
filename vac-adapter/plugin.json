@@ -1,10 +1,12 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.3.1",
-  "min_host_version": "0.57.0",
+  "version": "0.3.2",
+  "min_host_version": "0.68.0",
   "description": "Parametric vacuum and dust-extraction adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, and printable blast gates.",
-  "capabilities": ["commands@0.2"],
+  "capabilities": [
+    "commands@0.2"
+  ],
   "runtime": {
     "module": "vac-adapter.wasm",
     "commands": [
@@ -18,12 +20,22 @@
       "sketch.rectangle.rounded",
       "sketch.rectangle.two_point",
       "sketch.circle.center",
-      "sketch.finish"
+      "sketch.finish",
+      "view.fit"
     ],
     "ribbon_groups": [
       {
         "label": "Vac Adapter",
-        "entries": ["coupler", "elbow", "y-splitter", "rect-to-round", "flange", "blast-gate", "dust-cap"]
+        "entries": [
+          "coupler",
+          "elbow",
+          "y-splitter",
+          "rect-to-round",
+          "flange",
+          "blast-gate",
+          "dust-cap"
+        ],
+        "icon": "icons/vac-adapter.svg"
       }
     ],
     "entries": [
@@ -40,33 +52,78 @@
               "title": "End A preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "End A"
             },
             "diameter_a": {
               "type": "number",
-              "title": "End A custom diameter (mm)",
+              "title": "End A custom diameter",
               "default": 35.0,
               "minimum": 10.0,
-              "maximum": 200.0
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "preset_a",
+                "eq": "custom"
+              },
+              "unit": "mm"
             },
             "fit_a": {
               "type": "string",
               "title": "End A fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over adapter)" },
-                { "const": "inner", "title": "Inner (hose inserts into adapter)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over adapter)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts into adapter)"
+                }
               ]
             },
             "preset_b": {
@@ -74,55 +131,104 @@
               "title": "End B preset",
               "default": "shopvac-50",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "End B"
             },
             "diameter_b": {
               "type": "number",
-              "title": "End B custom diameter (mm)",
+              "title": "End B custom diameter",
               "default": 50.0,
               "minimum": 10.0,
-              "maximum": 200.0
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "preset_b",
+                "eq": "custom"
+              },
+              "unit": "mm"
             },
             "fit_b": {
               "type": "string",
               "title": "End B fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over adapter)" },
-                { "const": "inner", "title": "Inner (hose inserts into adapter)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over adapter)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts into adapter)"
+                }
               ]
             },
             "sleeve_length": {
               "type": "number",
-              "title": "Sleeve length (mm)",
+              "title": "Sleeve length",
               "default": 35.0,
               "minimum": 12.0,
-              "maximum": 120.0
+              "maximum": 120.0,
+              "x-solidcraft-section": "Dimensions & collar",
+              "unit": "mm"
             },
             "wall": {
               "type": "number",
-              "title": "Wall thickness (mm)",
+              "title": "Wall thickness",
               "default": 2.4,
               "minimum": 1.2,
-              "maximum": 10.0
+              "maximum": 10.0,
+              "unit": "mm"
             },
             "taper": {
               "type": "number",
-              "title": "Slip taper (mm)",
+              "title": "Slip taper",
               "default": 0.5,
               "minimum": 0.0,
-              "maximum": 3.0
+              "maximum": 3.0,
+              "unit": "mm"
             },
             "collar": {
               "type": "boolean",
@@ -131,19 +237,32 @@
             },
             "collar_width": {
               "type": "number",
-              "title": "Collar width (mm)",
+              "title": "Collar width",
               "default": 6.0,
               "minimum": 2.0,
-              "maximum": 30.0
+              "maximum": 30.0,
+              "x-solidcraft-visible-when": {
+                "field": "collar",
+                "eq": true
+              },
+              "unit": "mm"
             },
             "collar_rim": {
               "type": "number",
-              "title": "Collar radial rim (mm)",
+              "title": "Collar radial rim",
               "default": 3.0,
               "minimum": 1.0,
-              "maximum": 15.0
+              "maximum": 15.0,
+              "x-solidcraft-visible-when": {
+                "field": "collar",
+                "eq": true
+              },
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Coupler",
+          "x-solidcraft-icon": "icons/coupler.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -159,33 +278,78 @@
               "title": "Hose preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Hose port"
             },
             "diameter": {
               "type": "number",
-              "title": "Custom diameter (mm)",
+              "title": "Custom diameter",
               "default": 35.0,
               "minimum": 10.0,
-              "maximum": 200.0
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              },
+              "unit": "mm"
             },
             "fit": {
               "type": "string",
               "title": "Hose fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over flange)" },
-                { "const": "inner", "title": "Inner (hose inserts into flange)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over flange)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts into flange)"
+                }
               ]
             },
             "shape": {
@@ -193,58 +357,74 @@
               "title": "Plate shape",
               "default": "round",
               "oneOf": [
-                { "const": "round", "title": "Round" },
-                { "const": "square", "title": "Square" }
-              ]
+                {
+                  "const": "round",
+                  "title": "Round"
+                },
+                {
+                  "const": "square",
+                  "title": "Square"
+                }
+              ],
+              "x-solidcraft-section": "Flange plate & wall"
             },
             "plate_size": {
               "type": "number",
-              "title": "Plate size (mm, 0 = auto)",
+              "title": "Plate size (0 = auto)",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 300.0
+              "maximum": 300.0,
+              "unit": "mm"
             },
             "plate_thickness": {
               "type": "number",
-              "title": "Plate thickness (mm)",
+              "title": "Plate thickness",
               "default": 4.0,
               "minimum": 2.0,
-              "maximum": 15.0
+              "maximum": 15.0,
+              "unit": "mm"
             },
             "sleeve_length": {
               "type": "number",
-              "title": "Sleeve length (mm)",
+              "title": "Sleeve length",
               "default": 30.0,
               "minimum": 10.0,
-              "maximum": 120.0
+              "maximum": 120.0,
+              "unit": "mm"
             },
             "wall": {
               "type": "number",
-              "title": "Wall thickness (mm)",
+              "title": "Wall thickness",
               "default": 2.4,
               "minimum": 1.2,
-              "maximum": 10.0
+              "maximum": 10.0,
+              "unit": "mm"
             },
             "taper": {
               "type": "number",
-              "title": "Slip taper (mm)",
+              "title": "Slip taper",
               "default": 0.4,
               "minimum": 0.0,
-              "maximum": 3.0
+              "maximum": 3.0,
+              "unit": "mm"
             },
             "hole_diameter": {
               "type": "number",
-              "title": "Mounting hole diameter (mm, 0 = none)",
+              "title": "Mounting hole diameter (0 = none)",
               "default": 4.5,
               "minimum": 0.0,
-              "maximum": 14.0
+              "maximum": 14.0,
+              "unit": "mm"
             },
             "countersink": {
               "type": "boolean",
               "title": "Countersink mounting holes",
               "default": true
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Hose Flange",
+          "x-solidcraft-icon": "icons/flange.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -260,69 +440,122 @@
               "title": "Hose preset",
               "default": "shopvac-50",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Hose port"
             },
             "diameter": {
               "type": "number",
-              "title": "Custom diameter (mm)",
+              "title": "Custom diameter",
               "default": 50.0,
               "minimum": 20.0,
-              "maximum": 150.0
+              "maximum": 150.0,
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              },
+              "unit": "mm"
             },
             "fit": {
               "type": "string",
               "title": "Hose fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over port)" },
-                { "const": "inner", "title": "Inner (hose inserts into port)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over port)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts into port)"
+                }
               ]
             },
             "wall": {
               "type": "number",
-              "title": "Wall thickness (mm)",
+              "title": "Wall thickness",
               "default": 2.6,
               "minimum": 1.6,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "x-solidcraft-section": "Housing & paddle",
+              "unit": "mm"
             },
             "sleeve_length": {
               "type": "number",
-              "title": "Sleeve length (mm)",
+              "title": "Sleeve length",
               "default": 28.0,
               "minimum": 15.0,
-              "maximum": 80.0
+              "maximum": 80.0,
+              "unit": "mm"
             },
             "gate_thickness": {
               "type": "number",
-              "title": "Paddle thickness (mm)",
+              "title": "Paddle thickness",
               "default": 4.0,
               "minimum": 2.4,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "unit": "mm"
             },
             "clearance": {
               "type": "number",
-              "title": "Slide clearance (mm)",
+              "title": "Slide clearance",
               "default": 0.35,
               "minimum": 0.1,
-              "maximum": 1.0
+              "maximum": 1.0,
+              "unit": "mm"
             },
             "mount_holes": {
               "type": "boolean",
               "title": "Corner mounting holes",
               "default": true
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Blast Gate",
+          "x-solidcraft-icon": "icons/blast-gate.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -338,34 +571,114 @@
               "title": "Port preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Port size"
             },
-            "diameter": { "type": "number", "title": "Custom diameter (mm)", "default": 35.0, "minimum": 10.0, "maximum": 200.0 },
+            "diameter": {
+              "type": "number",
+              "title": "Custom diameter",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "preset",
+                "eq": "custom"
+              },
+              "unit": "mm"
+            },
             "fit": {
               "type": "string",
               "title": "Fit type",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer plug (inserts into port)" },
-                { "const": "inner", "title": "Inner cap (slides over port)" }
+                {
+                  "const": "outer",
+                  "title": "Outer plug (inserts into port)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner cap (slides over port)"
+                }
               ]
             },
-            "sleeve_length": { "type": "number", "title": "Sleeve length (mm)", "default": 25.0, "minimum": 10.0, "maximum": 100.0 },
-            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 2.4, "minimum": 1.6, "maximum": 10.0 },
-            "taper": { "type": "number", "title": "Slip taper (mm)", "default": 0.5, "minimum": 0.0, "maximum": 3.0 },
-            "pull_tab": { "type": "boolean", "title": "Pull tab handle", "default": true }
-          }
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length",
+              "default": 25.0,
+              "minimum": 10.0,
+              "maximum": 100.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "taper": {
+              "type": "number",
+              "title": "Slip taper",
+              "default": 0.5,
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "unit": "mm"
+            },
+            "pull_tab": {
+              "type": "boolean",
+              "title": "Pull tab handle",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Dust Cap",
+          "x-solidcraft-icon": "icons/dust-cap.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -381,27 +694,74 @@
               "title": "Lower port preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Lower port"
             },
-            "diameter_a": { "type": "number", "title": "Lower custom diameter (mm)", "default": 35.0, "minimum": 10.0, "maximum": 150.0 },
+            "diameter_a": {
+              "type": "number",
+              "title": "Lower custom diameter",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
             "fit_a": {
               "type": "string",
               "title": "Lower port fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over)" },
-                { "const": "inner", "title": "Inner (hose inserts in)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts in)"
+                }
               ]
             },
             "preset_b": {
@@ -409,27 +769,74 @@
               "title": "Upper port preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Upper port"
             },
-            "diameter_b": { "type": "number", "title": "Upper custom diameter (mm)", "default": 35.0, "minimum": 10.0, "maximum": 150.0 },
+            "diameter_b": {
+              "type": "number",
+              "title": "Upper custom diameter",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
             "fit_b": {
               "type": "string",
               "title": "Upper port fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over)" },
-                { "const": "inner", "title": "Inner (hose inserts in)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts in)"
+                }
               ]
             },
             "angle": {
@@ -437,14 +844,45 @@
               "title": "Bend angle",
               "default": "45",
               "oneOf": [
-                { "const": "45", "title": "45° (support-free upright)" },
-                { "const": "90", "title": "90° elbow" }
-              ]
+                {
+                  "const": "45",
+                  "title": "45° (support-free upright)"
+                },
+                {
+                  "const": "90",
+                  "title": "90° elbow"
+                }
+              ],
+              "x-solidcraft-section": "Bend & wall"
             },
-            "sleeve_length": { "type": "number", "title": "Sleeve length (mm)", "default": 30.0, "minimum": 14.0, "maximum": 100.0 },
-            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 2.4, "minimum": 1.6, "maximum": 10.0 },
-            "taper": { "type": "number", "title": "Slip taper (mm)", "default": 0.5, "minimum": 0.0, "maximum": 3.0 }
-          }
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length",
+              "default": 30.0,
+              "minimum": 14.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "taper": {
+              "type": "number",
+              "title": "Slip taper",
+              "default": 0.5,
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Hose Elbow",
+          "x-solidcraft-icon": "icons/elbow.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -460,27 +898,74 @@
               "title": "Main trunk preset",
               "default": "shopvac-50",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Main trunk"
             },
-            "main_diameter": { "type": "number", "title": "Main custom diameter (mm)", "default": 50.0, "minimum": 10.0, "maximum": 150.0 },
+            "main_diameter": {
+              "type": "number",
+              "title": "Main custom diameter",
+              "default": 50.0,
+              "minimum": 10.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
             "main_fit": {
               "type": "string",
               "title": "Main port fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over)" },
-                { "const": "inner", "title": "Inner (hose inserts in)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts in)"
+                }
               ]
             },
             "branch_preset": {
@@ -488,33 +973,105 @@
               "title": "Branch port preset",
               "default": "vac-35",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Branch port"
             },
-            "branch_diameter": { "type": "number", "title": "Branch custom diameter (mm)", "default": 35.0, "minimum": 10.0, "maximum": 150.0 },
+            "branch_diameter": {
+              "type": "number",
+              "title": "Branch custom diameter",
+              "default": 35.0,
+              "minimum": 10.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
             "branch_fit": {
               "type": "string",
               "title": "Branch port fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over)" },
-                { "const": "inner", "title": "Inner (hose inserts in)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts in)"
+                }
               ]
             },
-            "branch_angle": { "type": "number", "title": "Branch angle from vertical (°)", "default": 35.0, "minimum": 25.0, "maximum": 45.0 },
-            "sleeve_length": { "type": "number", "title": "Sleeve length (mm)", "default": 30.0, "minimum": 15.0, "maximum": 100.0 },
-            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 2.4, "minimum": 1.6, "maximum": 10.0 }
-          }
+            "branch_angle": {
+              "type": "number",
+              "title": "Branch angle from vertical",
+              "default": 35.0,
+              "minimum": 25.0,
+              "maximum": 45.0,
+              "x-solidcraft-section": "Geometry & wall",
+              "unit": "deg"
+            },
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length",
+              "default": 30.0,
+              "minimum": 15.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 10.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Y-Splitter",
+          "x-solidcraft-icon": "icons/y-splitter.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -525,51 +1082,162 @@
           "title": "Rectangular-to-Round Port Transition",
           "x-solidcraft-field-order": "declared",
           "properties": {
-            "port_width": { "type": "number", "title": "Rectangular port width (mm)", "default": 100.0, "minimum": 5.0, "maximum": 300.0 },
-            "port_height": { "type": "number", "title": "Rectangular port height (mm)", "default": 30.0, "minimum": 5.0, "maximum": 300.0 },
+            "port_width": {
+              "type": "number",
+              "title": "Rectangular port width",
+              "default": 100.0,
+              "minimum": 5.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Rectangular port",
+              "unit": "mm"
+            },
+            "port_height": {
+              "type": "number",
+              "title": "Rectangular port height",
+              "default": 30.0,
+              "minimum": 5.0,
+              "maximum": 300.0,
+              "unit": "mm"
+            },
             "port_fit": {
               "type": "string",
               "title": "Rectangular port fit",
               "default": "inner",
               "oneOf": [
-                { "const": "outer", "title": "Outer (adapter slides into the port)" },
-                { "const": "inner", "title": "Inner (port slides into the adapter)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (adapter slides into the port)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (port slides into the adapter)"
+                }
               ]
             },
-            "corner_radius": { "type": "number", "title": "Port corner radius (mm, 0 = sharp)", "default": 3.0, "minimum": 0.0, "maximum": 50.0 },
-            "port_sleeve_length": { "type": "number", "title": "Port sleeve length (mm)", "default": 30.0, "minimum": 10.0, "maximum": 120.0 },
+            "corner_radius": {
+              "type": "number",
+              "title": "Port corner radius (0 = sharp)",
+              "default": 3.0,
+              "minimum": 0.0,
+              "maximum": 50.0,
+              "unit": "mm"
+            },
+            "port_sleeve_length": {
+              "type": "number",
+              "title": "Port sleeve length",
+              "default": 30.0,
+              "minimum": 10.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
             "hose_preset": {
               "type": "string",
               "title": "Round hose preset",
               "default": "shopvac-50",
               "oneOf": [
-                { "const": "custom", "title": "Custom diameter" },
-                { "const": "festool-d27", "title": "Festool D27 (27 mm)" },
-                { "const": "makita-28", "title": "Makita 28 mm" },
-                { "const": "vac-32", "title": "32 mm vacuum hose" },
-                { "const": "vac-35", "title": "35 mm (Kärcher / Bosch / Makita)" },
-                { "const": "festool-d36", "title": "Festool D36 (36 mm)" },
-                { "const": "vac-38", "title": "38 mm shop vac" },
-                { "const": "ht-40", "title": "HT-40 / 40 mm pipe" },
-                { "const": "shopvac-50", "title": "50 mm shop vac" },
-                { "const": "shopvac-63", "title": "63.5 mm (2.5\" shop vac)" },
-                { "const": "dust-100", "title": "100 mm dust port" }
-              ]
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                },
+                {
+                  "const": "festool-d27",
+                  "title": "Festool D27 (27 mm)"
+                },
+                {
+                  "const": "makita-28",
+                  "title": "Makita 28 mm"
+                },
+                {
+                  "const": "vac-32",
+                  "title": "32 mm vacuum hose"
+                },
+                {
+                  "const": "vac-35",
+                  "title": "35 mm (Kärcher / Bosch / Makita)"
+                },
+                {
+                  "const": "festool-d36",
+                  "title": "Festool D36 (36 mm)"
+                },
+                {
+                  "const": "vac-38",
+                  "title": "38 mm shop vac"
+                },
+                {
+                  "const": "ht-40",
+                  "title": "HT-40 / 40 mm pipe"
+                },
+                {
+                  "const": "shopvac-50",
+                  "title": "50 mm shop vac"
+                },
+                {
+                  "const": "shopvac-63",
+                  "title": "63.5 mm (2.5\" shop vac)"
+                },
+                {
+                  "const": "dust-100",
+                  "title": "100 mm dust port"
+                }
+              ],
+              "x-solidcraft-section": "Round hose port"
             },
-            "hose_diameter": { "type": "number", "title": "Hose custom diameter (mm)", "default": 50.0, "minimum": 10.0, "maximum": 200.0 },
+            "hose_diameter": {
+              "type": "number",
+              "title": "Hose custom diameter",
+              "default": 50.0,
+              "minimum": 10.0,
+              "maximum": 200.0,
+              "x-solidcraft-visible-when": {
+                "field": "hose_preset",
+                "eq": "custom"
+              },
+              "unit": "mm"
+            },
             "hose_fit": {
               "type": "string",
               "title": "Hose fit",
               "default": "outer",
               "oneOf": [
-                { "const": "outer", "title": "Outer (hose slides over adapter)" },
-                { "const": "inner", "title": "Inner (hose inserts into adapter)" }
+                {
+                  "const": "outer",
+                  "title": "Outer (hose slides over adapter)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (hose inserts into adapter)"
+                }
               ]
             },
-            "hose_sleeve_length": { "type": "number", "title": "Hose sleeve length (mm)", "default": 35.0, "minimum": 12.0, "maximum": 120.0 },
-            "transition_length": { "type": "number", "title": "Transition length (mm, 0 = shortest support-free)", "default": 0.0, "minimum": 0.0, "maximum": 300.0 },
-            "wall": { "type": "number", "title": "Wall thickness (mm)", "default": 2.4, "minimum": 1.2, "maximum": 10.0 }
-          }
+            "hose_sleeve_length": {
+              "type": "number",
+              "title": "Hose sleeve length",
+              "default": 35.0,
+              "minimum": 12.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
+            "transition_length": {
+              "type": "number",
+              "title": "Transition length (0 = shortest support-free)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Transition & wall",
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 10.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Port Transition",
+          "x-solidcraft-icon": "icons/rect-to-round.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       }
     ]

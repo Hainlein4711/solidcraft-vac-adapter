@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Elbow</title>
+  <path d="M14 48 L14 32 A18 18 0 0 1 32 14 L48 14 L48 28 L32 28 A4 4 0 0 0 28 32 L28 48 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

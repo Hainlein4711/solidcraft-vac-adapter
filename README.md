@@ -4,7 +4,7 @@
 
 Parametric vacuum and dust-extraction adapters for [SolidCraft](https://solidcraft.io/): tapered hose couplers and reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, round and square wall/enclosure flanges, and printable two-piece blast gates. Built as exact native geometry in clean-room Rust/WebAssembly.
 
-**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 

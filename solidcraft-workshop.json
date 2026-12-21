@@ -3,9 +3,9 @@
   "id": "vac-adapter",
   "name": "Vac Adapter",
   "kind": "plugin",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "licence": "Apache-2.0",
-  "min_app_version": "0.57.0",
+  "min_app_version": "0.68.0",
   "summary": "Connect any vacuum or dust extractor to any tool: hose couplers and reducers with brand presets, rect-to-round ports, elbows, Y-splitters, flanges, blast gates.",
   "description": "README.md",
   "category": "tools",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "vac-adapter-0.3.1.zip",
+      "asset": "vac-adapter-0.3.2.zip",
       "role": "package"
     },
     {
