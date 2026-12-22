@@ -45,6 +45,10 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 The reply names the body and gives `transition_length`, `wall_angle_deg` (the steepest lean of the transition's walls from vertical), `support_free` and `total_height`.
 
+## In SolidCraft
+
+![Vac Adapter in SolidCraft](images/in-app.png)
+
 ### Preview (`v0.3.0`)
 
 | Rect-to-round transition |
