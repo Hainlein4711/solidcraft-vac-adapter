@@ -1,7 +1,7 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "min_host_version": "0.68.0",
   "description": "Parametric vacuum and dust-extraction adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, and printable blast gates.",
   "capabilities": [
