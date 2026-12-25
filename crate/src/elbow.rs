@@ -172,7 +172,8 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         0,
         bore_b_start,
         id_b_min,
-        round(r.sleeve_length + overlap * 0.3 + OVERRUN),
+        // The outer cone of a tapered end starts 0.1 overlap past the elbow's centre.
+        round(r.sleeve_length + overlap * 0.4 + OVERRUN),
         dir,
         "cut",
     ));
@@ -200,6 +201,31 @@ mod tests {
             let r = request(&json!({"angle": ang})).unwrap();
             let s = steps(&r, 0.0);
             assert!(s[0].creates);
+        }
+    }
+
+    #[test]
+    fn the_angled_bore_runs_past_every_part_of_its_end() {
+        for angle in ["45", "90"] {
+            for fit in ["outer", "inner"] {
+                let r = request(&json!({"angle": angle, "fit_b": fit})).unwrap();
+                let s = steps(&r, 0.0);
+                let bore = s.last().unwrap();
+                let axis = &bore.params["axis"];
+                // how far a step reaches along the angled leg
+                let end = |p: &Value| {
+                    (0..3)
+                        .map(|i| p["base"][i].as_f64().unwrap() * axis[i].as_f64().unwrap())
+                        .sum::<f64>()
+                        + p["height"].as_f64().unwrap()
+                };
+                for joined in s
+                    .iter()
+                    .filter(|x| x.params["operation"] == "join" && x.params["axis"] == *axis)
+                {
+                    assert!(end(&bore.params) > end(&joined.params) + 0.5, "{angle} {fit}");
+                }
+            }
         }
     }
 }
