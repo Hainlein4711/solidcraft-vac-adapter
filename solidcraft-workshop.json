@@ -3,7 +3,7 @@
   "id": "vac-adapter",
   "name": "Vac Adapter",
   "kind": "plugin",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Connect any vacuum or dust extractor to any tool: hose couplers and reducers with brand presets, rect-to-round ports, elbows, Y-splitters, flanges, blast gates.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "vac-adapter-0.3.3.zip",
+      "asset": "vac-adapter-0.3.4.zip",
       "role": "package"
     },
     {
@@ -70,6 +70,7 @@
     {
       "path": "images/rect-to-round.png",
       "role": "image"
-    }
+    },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
