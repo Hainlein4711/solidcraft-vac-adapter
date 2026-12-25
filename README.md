@@ -2,7 +2,7 @@
 
 ![Vac Adapter overview](images/workshop-card.png)
 
-Parametric vacuum and dust-extraction adapters for [SolidCraft](https://solidcraft.io/): tapered hose couplers and reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, round and square wall/enclosure flanges, and printable two-piece blast gates. Built as exact native geometry in clean-room Rust/WebAssembly.
+Parametric vacuum and dust-extraction adapters for [SolidCraft](https://solidcraft.io/): tapered hose couplers and reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, round and square wall/enclosure flanges, printable two-piece blast gates, and threaded pipe adapters between G, NPT and garden hose threads and hose barbs. Built as exact native geometry in clean-room Rust/WebAssembly.
 
 **Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
@@ -27,6 +27,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `vac-adapter.dust-cap` | Tapered blind cap or plug for unused dust ports with optional pull-tab handle. |
 | `vac-adapter.flange` | Round or square hose mounting flange with 4 bolt holes, optional 90° countersinks, 45° base reinforcement flare, and tapered hose spigot. |
 | `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
+| `vac-adapter.pipe-adapter` | Adapter between two pipe threads, or a pipe thread and a hose barb: `G` (BSPP) and `NPT` from `1/8` to `1`, the US garden hose thread `3/4-11.5`, each male or female, with a hex grip and a bore through the part. |
 | `vac-adapter.save-defaults` | **Save Defaults** | Stores your preferred wall thickness, fit clearance, and custom hose diameter in SolidCraft user storage. |
 
 ### Rectangular-to-round transition
@@ -44,6 +45,31 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `wall` | `2.4 mm` | Wall thickness (`1.2`–`10 mm`); each bore must stay at least `4 mm` wide. |
 
 The reply names the body and gives `transition_length`, `wall_angle_deg` (the steepest lean of the transition's walls from vertical), `support_free` and `total_height`.
+
+### Threaded pipe adapter
+
+![Threaded pipe adapters](images/pipe-adapter.png)
+
+Threads are cut as real geometry, ready to print. The defaults make a `G 3/4` female end for a garden tap with a barb for a 13 mm hose.
+
+> **Not test-printed yet.** Dimensions and closed bodies are checked in the model, but fit and leak tightness are not. Print a test piece and check it for leaks first. Do not use these parts for gas, drinking water or a line under constant pressure.
+
+| Parameter | Default | What it sets |
+|---|---|---|
+| `connection_a`, `connection_b` | `thread`, `barb` | What each end is. At least one end must be a thread; for a barb on both ends use Hose Barb in [FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit). |
+| `thread_a`, `thread_b` | `g-3/4`, `g-1/2` | The thread: `g-1/8` to `g-1`, `npt-1/8` to `npt-1`, or `garden-hose`. |
+| `gender_a`, `gender_b` | `female`, `male` | `male`: thread on the outside; `female`: thread on the inside. |
+| `thread_length_a`, `thread_length_b` | `0` (auto) | Length of a male thread, or the depth of a female end down to its seat (`6`–`60 mm`). If your tap does not reach the washer, make the female end shallower. |
+| `hose_a`, `hose_b` | `13 mm` | The hose's inside diameter (`4`–`50 mm`). |
+| `clearance` | `0.2 mm` | Gap added to the thread on each side (`0`–`0.4 mm`), so the diameter changes by twice as much. NPT is tapered and always cut at its nominal size. |
+| `wall` | `2 mm` | Wall thickness (`1.2`–`10 mm`). |
+| `bore` | `0` (widest) | The bore through the part; `0` takes the widest one that keeps the wall. |
+| `hex_size` | `0` (auto) | The hex across its flats. |
+| `barbs` | `3` | Barbs on a hose end (`1`–`6`). |
+
+- **Sealing:** G and garden hose threads do not seal by themselves. A female end has a flat seat with room for a 2.5 mm washer. Wrap male NPT threads in PTFE tape.
+- **Printing:** the part stands as it prints. A female end goes up, so its seat prints cleanly without support. With two female ends the lower seat faces down and needs support; the reply says so with `support_free: false`.
+- Cutting two threads takes a few seconds.
 
 ## In SolidCraft
 

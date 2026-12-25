@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Threaded pipe adapter</title>
+  <path d="M23 8 L41 8 L41 24 L23 24 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23 14 L41 11 M23 20 L41 17" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linecap="round"/>
+  <path d="M14 24 L50 24 L50 38 L14 38 Z" fill="#f1d2af" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 24 L26 38 M38 24 L38 38" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linecap="round"/>
+  <path d="M24 38 L40 38 L44 47 L40 47 L44 56 L20 56 L24 47 L20 47 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
