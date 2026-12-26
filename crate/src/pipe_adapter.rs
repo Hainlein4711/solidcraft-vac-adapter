@@ -475,7 +475,6 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
             command: SKETCH_CREATE,
             params: json!({
                 "plane": { "origin": [c[0], c[1], base], "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 1.0, 0.0] },
-                "name": "Pipe adapter hex",
             }),
             part: NO_BODY,
             creates: false,
@@ -668,6 +667,13 @@ mod tests {
         let cuts: Vec<bool> =
             s.iter().filter(|x| x.command == THREAD).map(|x| x.params.get("clearance").is_some()).collect();
         assert_eq!(cuts, [false, true]);
+    }
+
+    #[test]
+    fn the_sketch_takes_no_fixed_name() {
+        // Feature names are unique in a design: a fixed one refuses the second adapter.
+        let r = request(&json!({})).unwrap();
+        assert!(steps(&r, 0.0).iter().all(|s| s.params.get("name").is_none()));
     }
 
     #[test]
