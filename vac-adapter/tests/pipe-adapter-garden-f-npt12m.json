@@ -1,0 +1,16 @@
+{
+  "entry": "pipe-adapter",
+  "params": {
+    "connection_a": "thread",
+    "thread_a": "garden-hose",
+    "gender_a": "female",
+    "connection_b": "thread",
+    "thread_b": "npt-1/2",
+    "gender_b": "male"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

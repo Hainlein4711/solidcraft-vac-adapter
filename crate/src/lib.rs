@@ -6,6 +6,7 @@ mod coupler;
 mod dust_cap;
 mod elbow;
 mod flange;
+mod pipe_adapter;
 mod presets;
 mod rect_to_round;
 mod y_splitter;
@@ -25,6 +26,7 @@ mod component {
     use crate::dust_cap;
     use crate::elbow;
     use crate::flange;
+    use crate::pipe_adapter;
     use crate::rect_to_round;
     use crate::y_splitter;
 
@@ -42,6 +44,7 @@ mod component {
                 "elbow" => run_elbow(&params),
                 "y-splitter" => run_y_splitter(&params),
                 "rect-to-round" => run_rect_to_round(&params),
+                "pipe-adapter" => run_pipe_adapter(&params),
                 "save-defaults" => run_save_defaults(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
@@ -80,7 +83,12 @@ mod component {
             if !step.creates
                 && let Some(target) = names.get(step.part)
             {
-                call["targets"] = json!([target]);
+                if step.command == pipe_adapter::THREAD {
+                    // solid.thread takes no `targets`: the face names its body.
+                    call["faces"][0]["body"] = json!(target);
+                } else {
+                    call["targets"] = json!([target]);
+                }
             }
             let reply = commands::run(step.command, &call.to_string())?;
             if step.command == common::SKETCH_CREATE {
@@ -154,6 +162,14 @@ mod component {
         let origin = common::origin_x(&measure);
         let names = run_steps(&rect_to_round::steps(&r, origin), &[rect_to_round::BODY])?;
         Ok(rect_to_round::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_pipe_adapter(params: &Value) -> Result<String, PluginError> {
+        let r = pipe_adapter::request(params).map_err(from_plan)?;
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let origin = common::origin_x(&measure);
+        let names = run_steps(&pipe_adapter::steps(&r, origin), &[pipe_adapter::BODY])?;
+        Ok(pipe_adapter::reply(&r, &names[0]).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

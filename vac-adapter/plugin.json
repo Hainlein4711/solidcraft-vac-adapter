@@ -1,9 +1,9 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "min_host_version": "0.68.0",
-  "description": "Parametric vacuum and dust-extraction adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, and printable blast gates.",
+  "description": "Parametric vacuum, dust-extraction and hose adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, blast gates, and threaded pipe adapters (G, NPT, garden hose, hose barb).",
   "capabilities": [
     "commands@0.2",
     "user-storage@0.1",
@@ -18,6 +18,9 @@
       "solid.cone",
       "solid.extrude",
       "solid.loft",
+      "solid.chamfer",
+      "solid.thread",
+      "sketch.polygon.circumscribed",
       "sketch.create",
       "sketch.rectangle.rounded",
       "sketch.rectangle.two_point",
@@ -36,6 +39,7 @@
           "flange",
           "blast-gate",
           "dust-cap",
+          "pipe-adapter",
           "save-defaults"
         ],
         "icon": "icons/vac-adapter.svg"
@@ -1258,6 +1262,307 @@
           },
           "x-solidcraft-submit-label": "Create Port Transition",
           "x-solidcraft-icon": "icons/rect-to-round.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "pipe-adapter",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Threaded Pipe Adapter",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "connection_a": {
+              "type": "string",
+              "title": "End A connection",
+              "default": "thread",
+              "oneOf": [
+                {
+                  "const": "thread",
+                  "title": "Thread"
+                },
+                {
+                  "const": "barb",
+                  "title": "Hose barb"
+                }
+              ],
+              "x-solidcraft-section": "End A",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#threaded-pipe-adapter"
+            },
+            "thread_a": {
+              "type": "string",
+              "title": "End A thread",
+              "default": "g-3/4",
+              "oneOf": [
+                {
+                  "const": "g-1/8",
+                  "title": "G 1/8 (BSPP)"
+                },
+                {
+                  "const": "g-1/4",
+                  "title": "G 1/4 (BSPP)"
+                },
+                {
+                  "const": "g-3/8",
+                  "title": "G 3/8 (BSPP)"
+                },
+                {
+                  "const": "g-1/2",
+                  "title": "G 1/2 (BSPP)"
+                },
+                {
+                  "const": "g-3/4",
+                  "title": "G 3/4 (BSPP)"
+                },
+                {
+                  "const": "g-1",
+                  "title": "G 1 (BSPP)"
+                },
+                {
+                  "const": "npt-1/8",
+                  "title": "1/8 NPT"
+                },
+                {
+                  "const": "npt-1/4",
+                  "title": "1/4 NPT"
+                },
+                {
+                  "const": "npt-3/8",
+                  "title": "3/8 NPT"
+                },
+                {
+                  "const": "npt-1/2",
+                  "title": "1/2 NPT"
+                },
+                {
+                  "const": "npt-3/4",
+                  "title": "3/4 NPT"
+                },
+                {
+                  "const": "npt-1",
+                  "title": "1 NPT"
+                },
+                {
+                  "const": "garden-hose",
+                  "title": "US garden hose (3/4-11.5)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "connection_a",
+                "eq": "thread"
+              }
+            },
+            "gender_a": {
+              "type": "string",
+              "title": "End A side",
+              "default": "female",
+              "oneOf": [
+                {
+                  "const": "male",
+                  "title": "Male (outside thread)"
+                },
+                {
+                  "const": "female",
+                  "title": "Female (inside thread)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "connection_a",
+                "eq": "thread"
+              }
+            },
+            "thread_length_a": {
+              "type": "number",
+              "title": "End A thread length (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "connection_a",
+                "eq": "thread"
+              }
+            },
+            "hose_a": {
+              "type": "number",
+              "title": "End A hose inside diameter",
+              "default": 13.0,
+              "minimum": 4.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "connection_a",
+                "eq": "barb"
+              }
+            },
+            "connection_b": {
+              "type": "string",
+              "title": "End B connection",
+              "default": "barb",
+              "oneOf": [
+                {
+                  "const": "thread",
+                  "title": "Thread"
+                },
+                {
+                  "const": "barb",
+                  "title": "Hose barb"
+                }
+              ],
+              "x-solidcraft-section": "End B",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#threaded-pipe-adapter"
+            },
+            "thread_b": {
+              "type": "string",
+              "title": "End B thread",
+              "default": "g-1/2",
+              "oneOf": [
+                {
+                  "const": "g-1/8",
+                  "title": "G 1/8 (BSPP)"
+                },
+                {
+                  "const": "g-1/4",
+                  "title": "G 1/4 (BSPP)"
+                },
+                {
+                  "const": "g-3/8",
+                  "title": "G 3/8 (BSPP)"
+                },
+                {
+                  "const": "g-1/2",
+                  "title": "G 1/2 (BSPP)"
+                },
+                {
+                  "const": "g-3/4",
+                  "title": "G 3/4 (BSPP)"
+                },
+                {
+                  "const": "g-1",
+                  "title": "G 1 (BSPP)"
+                },
+                {
+                  "const": "npt-1/8",
+                  "title": "1/8 NPT"
+                },
+                {
+                  "const": "npt-1/4",
+                  "title": "1/4 NPT"
+                },
+                {
+                  "const": "npt-3/8",
+                  "title": "3/8 NPT"
+                },
+                {
+                  "const": "npt-1/2",
+                  "title": "1/2 NPT"
+                },
+                {
+                  "const": "npt-3/4",
+                  "title": "3/4 NPT"
+                },
+                {
+                  "const": "npt-1",
+                  "title": "1 NPT"
+                },
+                {
+                  "const": "garden-hose",
+                  "title": "US garden hose (3/4-11.5)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "connection_b",
+                "eq": "thread"
+              }
+            },
+            "gender_b": {
+              "type": "string",
+              "title": "End B side",
+              "default": "male",
+              "oneOf": [
+                {
+                  "const": "male",
+                  "title": "Male (outside thread)"
+                },
+                {
+                  "const": "female",
+                  "title": "Female (inside thread)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "connection_b",
+                "eq": "thread"
+              }
+            },
+            "thread_length_b": {
+              "type": "number",
+              "title": "End B thread length (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "connection_b",
+                "eq": "thread"
+              }
+            },
+            "hose_b": {
+              "type": "number",
+              "title": "End B hose inside diameter",
+              "default": 13.0,
+              "minimum": 4.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "connection_b",
+                "eq": "barb"
+              }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Thread clearance per side (not NPT)",
+              "default": 0.2,
+              "minimum": 0.0,
+              "maximum": 0.4,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & body",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-vac-adapter#threaded-pipe-adapter"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "bore": {
+              "type": "number",
+              "title": "Bore (0 = widest)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "hex_size": {
+              "type": "number",
+              "title": "Hex across flats (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
+            "barbs": {
+              "type": "integer",
+              "title": "Barbs per hose end",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 6
+            }
+          },
+          "x-solidcraft-submit-label": "Create Pipe Adapter",
+          "x-solidcraft-icon": "icons/pipe-adapter.svg",
           "x-solidcraft-sections": "collapsible"
         }
       },

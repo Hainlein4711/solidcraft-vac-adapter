@@ -3,10 +3,10 @@
   "id": "vac-adapter",
   "name": "Vac Adapter",
   "kind": "plugin",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Connect any vacuum or dust extractor to any tool: hose couplers and reducers with brand presets, rect-to-round ports, elbows, Y-splitters, flanges, blast gates.",
+  "summary": "Connect any hose to any tool: vacuum couplers, reducers, elbows, Y-splitters, flanges, blast gates, plus G, NPT and garden hose thread adapters with hose barbs.",
   "description": "README.md",
   "category": "tools",
   "tags": [
@@ -16,19 +16,23 @@
     "reducer",
     "flange",
     "blast-gate",
-    "workshop",
+    "pipe-thread",
     "3d-printing",
     "hose",
-    "duct"
+    "garden-hose"
   ],
   "permissions": [],
   "files": [
     {
-      "asset": "vac-adapter-0.3.4.zip",
+      "asset": "vac-adapter-0.4.0.zip",
       "role": "package"
     },
     {
       "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/pipe-adapter.png",
       "role": "image"
     },
     {

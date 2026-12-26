@@ -1,0 +1,17 @@
+{
+  "entry": "pipe-adapter",
+  "params": {
+    "connection_a": "thread",
+    "thread_a": "g-3/8",
+    "gender_a": "male",
+    "connection_b": "thread",
+    "thread_b": "g-3/8",
+    "gender_b": "female",
+    "clearance": 0.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

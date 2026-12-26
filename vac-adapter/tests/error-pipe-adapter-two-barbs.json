@@ -1,0 +1,10 @@
+{
+  "entry": "pipe-adapter",
+  "params": {
+    "connection_a": "barb"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "one end must be a thread"
+  }
+}
