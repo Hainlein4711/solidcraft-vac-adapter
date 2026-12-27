@@ -6,6 +6,7 @@ mod coupler;
 mod dust_cap;
 mod elbow;
 mod flange;
+mod host;
 mod pipe_adapter;
 mod presets;
 mod rect_to_round;
@@ -15,7 +16,7 @@ mod y_splitter;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::{commands, storage, user_storage};
+    use craft::plugin::{storage, user_storage};
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -26,6 +27,7 @@ mod component {
     use crate::dust_cap;
     use crate::elbow;
     use crate::flange;
+    use crate::host::commands;
     use crate::pipe_adapter;
     use crate::rect_to_round;
     use crate::y_splitter;
@@ -34,39 +36,44 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "coupler" => run_coupler(&params),
-                "flange" => run_flange(&params),
-                "blast-gate" => run_blast_gate(&params),
-                "dust-cap" => run_dust_cap(&params),
-                "elbow" => run_elbow(&params),
-                "y-splitter" => run_y_splitter(&params),
-                "rect-to-round" => run_rect_to_round(&params),
-                "pipe-adapter" => run_pipe_adapter(&params),
-                "save-defaults" => run_save_defaults(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if let Ok(ref reply_str) = result
-                && entry != "save-defaults"
-            {
-                let _ = commands::run("view.fit", "{}");
-                let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
-                if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
-                    && let Some(obj) = v.as_object_mut()
-                {
-                    obj.entry("print_orientation").or_insert_with(|| {
-                        json!("Print upright on the flat flange/collar face; 45-degree transitions are support-free.")
-                    });
-                    obj.entry("next_step").or_insert_with(|| {
-                        json!("Export as 3MF/STL with Project Bundle Exporter or run FDM Toolkit preflight.")
-                    });
-                    return Ok(v.to_string());
-                }
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "coupler" => run_coupler(&params),
+            "flange" => run_flange(&params),
+            "blast-gate" => run_blast_gate(&params),
+            "dust-cap" => run_dust_cap(&params),
+            "elbow" => run_elbow(&params),
+            "y-splitter" => run_y_splitter(&params),
+            "rect-to-round" => run_rect_to_round(&params),
+            "pipe-adapter" => run_pipe_adapter(&params),
+            "save-defaults" => run_save_defaults(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if let Ok(ref reply_str) = result
+            && entry != "save-defaults"
+        {
+            let _ = commands::run("view.fit", "{}");
+            let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
+            if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
+                && let Some(obj) = v.as_object_mut()
+            {
+                obj.entry("print_orientation").or_insert_with(|| {
+                    json!("Print upright on the flat flange/collar face; 45-degree transitions are support-free.")
+                });
+                obj.entry("next_step").or_insert_with(|| {
+                    json!("Export as 3MF/STL with Project Bundle Exporter or run FDM Toolkit preflight.")
+                });
+                return Ok(v.to_string());
+            }
+        }
+        result
     }
 
     fn run_save_defaults(params: &Value) -> Result<String, PluginError> {
