@@ -1,0 +1,16 @@
+{
+  "entry": "elbow",
+  "params": {
+    "preset_a": "vac-35",
+    "fit_a": "inner",
+    "preset_b": "vac-32",
+    "fit_b": "inner",
+    "angle": "90",
+    "taper": 1.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

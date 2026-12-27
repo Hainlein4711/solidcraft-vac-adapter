@@ -28,7 +28,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `vac-adapter.flange` | Round or square hose mounting flange with 4 bolt holes, optional 90° countersinks, 45° base reinforcement flare, and tapered hose spigot. |
 | `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
 | `vac-adapter.pipe-adapter` | Adapter between two pipe threads, or a pipe thread and a hose barb: `G` (BSPP) and `NPT` from `1/8` to `1`, the US garden hose thread `3/4-11.5`, each male or female, with a hex grip and a bore through the part. |
-| `vac-adapter.save-defaults` | **Save Defaults** | Stores your preferred wall thickness, fit clearance, and custom hose diameter in SolidCraft user storage. |
+| `vac-adapter.save-defaults` | **Save Defaults** | Saves your wall thickness, custom hose diameter, blast-gate slide clearance and thread clearance. The other tools start with these values in every design; a value outside a tool's range is skipped there. |
 
 ### Rectangular-to-round transition
 

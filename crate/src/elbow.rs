@@ -221,16 +221,25 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
             out.push(cylinder_step(0, false, None, at(top), id_b, l.bend_z - top, Some("cut")));
         }
     }
+    // An inner fit widens towards its end, so the hose goes in easily and jams at the bottom
+    if id_a_tip > id_a {
+        let (d, h) = past_the_end(id_a, id_a_tip, r.sleeve_length);
+        out.push(cone_axis_step(0, at(r.sleeve_length), id_a, d, h, Some([0.0, 0.0, -1.0]), "cut"));
+    }
     out.extend(bend_steps(1, c, id_b, r, &l, "cut"));
-    out.push(cylinder_axis_step(
-        0,
-        b_start,
-        id_b,
-        r.sleeve_length + OVERRUN,
-        dir,
-        "cut",
-    ));
+    let bore = round(r.sleeve_length + OVERRUN);
+    out.push(cylinder_axis_step(0, b_start, id_b, bore, dir, "cut"));
+    if id_b_tip > id_b {
+        let (d, h) = past_the_end(id_b, id_b_tip, r.sleeve_length);
+        out.push(cone_axis_step(0, b_start, id_b, d, h, Some(dir), "cut"));
+    }
     out
+}
+
+/// End diameter and height of a bore's cone that is `tip` wide at `length` and runs on past it.
+fn past_the_end(base: f64, tip: f64, length: f64) -> (f64, f64) {
+    let height = length + OVERRUN;
+    (round(base + (tip - base) * height / length), round(height))
 }
 
 /// The angled sleeve's outside: a cone when it tapers.
@@ -300,6 +309,26 @@ mod tests {
             let bore = &cuts.last().unwrap().params;
             assert!(num(&bore["height"]) > r.sleeve_length + 0.5, "{r:?}");
         }
+    }
+
+    #[test]
+    fn an_inner_fit_tapers_its_bore() {
+        let r = request(&json!({"fit_a": "inner", "fit_b": "inner", "taper": 1.0})).unwrap();
+        let s = steps(&r, 0.0);
+        let cones: Vec<_> = s
+            .iter()
+            .filter(|x| x.command == "solid.cone" && x.params["operation"] == "cut")
+            .collect();
+        assert_eq!(cones.len(), 2);
+        for cone in cones {
+            let p = &cone.params;
+            let (base, top) = (num(&p["diameter"]), num(&p["top_diameter"]));
+            assert!((base - 34.5).abs() < 1e-9, "nominal minus half the taper at the bottom");
+            let at_end = base + (top - base) * r.sleeve_length / num(&p["height"]);
+            assert!((at_end - 35.5).abs() < 1e-6, "nominal plus half the taper at the end");
+        }
+        let straight = request(&json!({"fit_a": "inner", "fit_b": "inner", "taper": 0})).unwrap();
+        assert!(steps(&straight, 0.0).iter().all(|x| x.command != "solid.cone"));
     }
 
     #[test]

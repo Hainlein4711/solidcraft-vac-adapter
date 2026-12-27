@@ -1,13 +1,14 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "min_host_version": "0.68.0",
   "description": "Parametric vacuum, dust-extraction and hose adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, blast gates, and threaded pipe adapters (G, NPT, garden hose, hose barb).",
   "capabilities": [
     "commands@0.2",
     "user-storage@0.1",
-    "storage@0.1"
+    "storage@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "vac-adapter.wasm",
@@ -295,7 +296,8 @@
           "x-solidcraft-submit-label": "Create Coupler",
           "x-solidcraft-icon": "icons/coupler.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "flange",
@@ -469,7 +471,8 @@
           "x-solidcraft-submit-label": "Create Hose Flange",
           "x-solidcraft-icon": "icons/flange.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "blast-gate",
@@ -610,7 +613,8 @@
           "x-solidcraft-submit-label": "Create Blast Gate",
           "x-solidcraft-icon": "icons/blast-gate.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "dust-cap",
@@ -741,7 +745,8 @@
           "x-solidcraft-submit-label": "Create Dust Cap",
           "x-solidcraft-icon": "icons/dust-cap.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "elbow",
@@ -960,7 +965,8 @@
           "x-solidcraft-submit-label": "Create Hose Elbow",
           "x-solidcraft-icon": "icons/elbow.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "y-splitter",
@@ -1159,7 +1165,8 @@
           "x-solidcraft-submit-label": "Create Y-Splitter",
           "x-solidcraft-icon": "icons/y-splitter.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "rect-to-round",
@@ -1337,7 +1344,8 @@
           "x-solidcraft-submit-label": "Create Port Transition",
           "x-solidcraft-icon": "icons/rect-to-round.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "pipe-adapter",
@@ -1653,7 +1661,8 @@
           "x-solidcraft-submit-label": "Create Pipe Adapter",
           "x-solidcraft-icon": "icons/pipe-adapter.svg",
           "x-solidcraft-sections": "collapsible"
-        }
+        },
+        "dialog_hook": true
       },
       {
         "name": "save-defaults",
@@ -1667,30 +1676,43 @@
           "properties": {
             "wall": {
               "type": "number",
-              "title": "Default wall",
-              "default": 2.4,
-              "minimum": 1.2,
+              "title": "Default wall (0 = tool's own)",
+              "description": "Every tool starts with this wall thickness. 0 leaves each tool its own default.",
+              "default": 0.0,
+              "minimum": 0.0,
               "maximum": 8.0,
               "unit": "mm"
             },
-            "clearance": {
+            "slide_clearance": {
               "type": "number",
-              "title": "Default fit clearance",
+              "title": "Default slide clearance",
+              "description": "Gap around the paddle of a blast gate.",
+              "default": 0.35,
+              "minimum": 0.1,
+              "maximum": 1.0,
+              "unit": "mm"
+            },
+            "thread_clearance": {
+              "type": "number",
+              "title": "Default thread clearance",
+              "description": "Gap per side around the threads of the pipe adapter.",
               "default": 0.2,
-              "minimum": -0.5,
-              "maximum": 1.5,
+              "minimum": 0.0,
+              "maximum": 0.4,
               "unit": "mm"
             },
             "custom_hose_mm": {
               "type": "number",
-              "title": "Custom hose diameter",
-              "default": 35.0,
-              "minimum": 10.0,
+              "title": "Custom hose diameter (0 = tool's own)",
+              "description": "Every tool starts with this diameter when you choose the preset Custom diameter. 0 leaves each tool its own default.",
+              "default": 0.0,
+              "minimum": 0.0,
               "maximum": 200.0,
               "unit": "mm"
             }
           }
-        }
+        },
+        "dialog_hook": true
       }
     ],
     "data_format": 1
