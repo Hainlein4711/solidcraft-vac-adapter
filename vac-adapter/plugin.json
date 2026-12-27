@@ -63,6 +63,7 @@
             "preset_a": {
               "type": "string",
               "title": "End A preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -116,6 +117,7 @@
             "diameter_a": {
               "type": "number",
               "title": "End A custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -128,6 +130,7 @@
             "fit_a": {
               "type": "string",
               "title": "End A fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -146,6 +149,7 @@
             "preset_b": {
               "type": "string",
               "title": "End B preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "shopvac-50",
               "oneOf": [
                 {
@@ -198,6 +202,7 @@
             "diameter_b": {
               "type": "number",
               "title": "End B custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit.",
               "default": 50.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -210,6 +215,7 @@
             "fit_b": {
               "type": "string",
               "title": "End B fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -227,6 +233,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the straight part at each end that holds the hose.",
               "default": 35.0,
               "minimum": 12.0,
               "maximum": 120.0,
@@ -236,6 +243,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. For an outer fit a thicker wall narrows the bore, for an inner fit it widens the outside.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
@@ -245,6 +253,7 @@
             "taper": {
               "type": "number",
               "title": "Slip taper",
+              "description": "Change in diameter over the sleeve, so the hose goes on easily and jams at the end. 0 makes it straight.",
               "default": 0.5,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -253,11 +262,13 @@
             "collar": {
               "type": "boolean",
               "title": "Center grip collar",
+              "description": "A ring between both ends to grip and to stop the hoses.",
               "default": true
             },
             "collar_width": {
               "type": "number",
               "title": "Collar width",
+              "description": "Height of the ring, without its sloped sides.",
               "default": 6.0,
               "minimum": 2.0,
               "maximum": 30.0,
@@ -270,6 +281,7 @@
             "collar_rim": {
               "type": "number",
               "title": "Collar radial rim",
+              "description": "How far the ring sticks out beyond the wider end.",
               "default": 3.0,
               "minimum": 1.0,
               "maximum": 15.0,
@@ -296,6 +308,7 @@
             "preset": {
               "type": "string",
               "title": "Hose preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -348,6 +361,7 @@
             "diameter": {
               "type": "number",
               "title": "Custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -360,6 +374,7 @@
             "fit": {
               "type": "string",
               "title": "Hose fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -375,6 +390,7 @@
             "shape": {
               "type": "string",
               "title": "Plate shape",
+              "description": "Outline of the plate. Both have four mounting holes.",
               "default": "round",
               "oneOf": [
                 {
@@ -391,6 +407,7 @@
             "plate_size": {
               "type": "number",
               "title": "Plate size (0 = auto)",
+              "description": "Diameter or side length of the plate. 0 makes it 28 mm wider than the hose connection; otherwise at least 16 mm wider.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 300.0,
@@ -399,6 +416,7 @@
             "plate_thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate you screw on.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 15.0,
@@ -407,6 +425,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the hose connection above the plate.",
               "default": 30.0,
               "minimum": 10.0,
               "maximum": 120.0,
@@ -415,6 +434,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. For an outer fit a thicker wall narrows the bore, for an inner fit it widens the outside.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
@@ -424,6 +444,7 @@
             "taper": {
               "type": "number",
               "title": "Slip taper",
+              "description": "Change in diameter over the sleeve, so the hose goes on easily and jams at the end. 0 makes it straight.",
               "default": 0.4,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -432,6 +453,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Mounting hole diameter (0 = none)",
+              "description": "Four clearance holes for screws, for example 4.5 mm for M4. 0 leaves them out.",
               "default": 4.5,
               "minimum": 0.0,
               "maximum": 14.0,
@@ -440,6 +462,7 @@
             "countersink": {
               "type": "boolean",
               "title": "Countersink mounting holes",
+              "description": "Sinks flat screw heads into the hose side of the plate.",
               "default": true
             }
           },
@@ -459,6 +482,7 @@
             "preset": {
               "type": "string",
               "title": "Hose preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "shopvac-50",
               "oneOf": [
                 {
@@ -511,6 +535,7 @@
             "diameter": {
               "type": "number",
               "title": "Custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit.",
               "default": 50.0,
               "minimum": 20.0,
               "maximum": 150.0,
@@ -523,6 +548,7 @@
             "fit": {
               "type": "string",
               "title": "Hose fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -538,6 +564,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the hose connection and of the housing around the slot.",
               "default": 2.6,
               "minimum": 1.6,
               "maximum": 8.0,
@@ -548,6 +575,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the hose connection above the housing.",
               "default": 28.0,
               "minimum": 15.0,
               "maximum": 80.0,
@@ -556,6 +584,7 @@
             "gate_thickness": {
               "type": "number",
               "title": "Paddle thickness",
+              "description": "Thickness of the sliding paddle. The slot in the housing grows with it.",
               "default": 4.0,
               "minimum": 2.4,
               "maximum": 8.0,
@@ -564,6 +593,7 @@
             "clearance": {
               "type": "number",
               "title": "Slide clearance",
+              "description": "Gap around the paddle in its slot. Increase it if the paddle sticks, reduce it if too much air leaks.",
               "default": 0.35,
               "minimum": 0.1,
               "maximum": 1.0,
@@ -573,6 +603,7 @@
             "mount_holes": {
               "type": "boolean",
               "title": "Corner mounting holes",
+              "description": "Four 4.5 mm holes through the corners of the housing, for M4 screws.",
               "default": true
             }
           },
@@ -592,6 +623,7 @@
             "preset": {
               "type": "string",
               "title": "Port preset",
+              "description": "Sets the nominal diameter of the port. Measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -644,6 +676,7 @@
             "diameter": {
               "type": "number",
               "title": "Custom diameter",
+              "description": "Diameter where cap and port touch: the port's inside for a plug, its outside for a cap.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -656,6 +689,7 @@
             "fit": {
               "type": "string",
               "title": "Fit type",
+              "description": "A plug goes into the port, a cap goes over it.",
               "default": "outer",
               "oneOf": [
                 {
@@ -671,6 +705,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "How far the cap goes into or over the port.",
               "default": 25.0,
               "minimum": 10.0,
               "maximum": 100.0,
@@ -680,6 +715,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the ring wall. The closed end has the same thickness, but at least 2.4 mm.",
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
@@ -689,6 +725,7 @@
             "taper": {
               "type": "number",
               "title": "Slip taper",
+              "description": "Change in diameter over the sleeve, so the cap goes on easily and jams at the end. 0 makes it straight.",
               "default": 0.5,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -697,6 +734,7 @@
             "pull_tab": {
               "type": "boolean",
               "title": "Pull tab handle",
+              "description": "A tab with a hole on the closed end to pull the cap off or tie it to the hose.",
               "default": true
             }
           },
@@ -716,6 +754,7 @@
             "preset_a": {
               "type": "string",
               "title": "Lower port preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -769,6 +808,7 @@
             "diameter_a": {
               "type": "number",
               "title": "Lower custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit. Only used with the preset Custom diameter.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 150.0,
@@ -777,6 +817,7 @@
             "fit_a": {
               "type": "string",
               "title": "Lower port fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -793,6 +834,7 @@
             "preset_b": {
               "type": "string",
               "title": "Upper port preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -845,6 +887,7 @@
             "diameter_b": {
               "type": "number",
               "title": "Upper custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit. Only used with the preset Custom diameter.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 150.0,
@@ -853,6 +896,7 @@
             "fit_b": {
               "type": "string",
               "title": "Upper port fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -868,6 +912,7 @@
             "angle": {
               "type": "string",
               "title": "Bend angle",
+              "description": "How far the upper end leans away from the lower one. 45° prints upright without supports; at 90° the upper end is horizontal.",
               "default": "45",
               "oneOf": [
                 {
@@ -886,6 +931,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the part at each end that holds the hose.",
               "default": 30.0,
               "minimum": 14.0,
               "maximum": 100.0,
@@ -894,6 +940,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. For an outer fit a thicker wall narrows the bore, for an inner fit it widens the outside.",
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
@@ -903,6 +950,7 @@
             "taper": {
               "type": "number",
               "title": "Slip taper",
+              "description": "Change in diameter over the sleeve, so the hose goes on easily and jams at the end. 0 makes it straight.",
               "default": 0.5,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -925,6 +973,7 @@
             "main_preset": {
               "type": "string",
               "title": "Main trunk preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "shopvac-50",
               "oneOf": [
                 {
@@ -977,6 +1026,7 @@
             "main_diameter": {
               "type": "number",
               "title": "Main custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit. Only used with the preset Custom diameter.",
               "default": 50.0,
               "minimum": 10.0,
               "maximum": 150.0,
@@ -985,6 +1035,7 @@
             "main_fit": {
               "type": "string",
               "title": "Main port fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -1000,6 +1051,7 @@
             "branch_preset": {
               "type": "string",
               "title": "Branch port preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "vac-35",
               "oneOf": [
                 {
@@ -1052,6 +1104,7 @@
             "branch_diameter": {
               "type": "number",
               "title": "Branch custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit. Only used with the preset Custom diameter.",
               "default": 35.0,
               "minimum": 10.0,
               "maximum": 150.0,
@@ -1060,6 +1113,7 @@
             "branch_fit": {
               "type": "string",
               "title": "Branch port fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -1075,6 +1129,7 @@
             "branch_angle": {
               "type": "number",
               "title": "Branch angle from vertical",
+              "description": "How far each of the two branches leans to its side. Smaller angles slow the air less.",
               "default": 35.0,
               "minimum": 25.0,
               "maximum": 45.0,
@@ -1084,6 +1139,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the part at each of the three ends that holds the hose.",
               "default": 30.0,
               "minimum": 15.0,
               "maximum": 100.0,
@@ -1092,6 +1148,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. For an outer fit a thicker wall narrows the bore, for an inner fit it widens the outside.",
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 10.0,
@@ -1115,6 +1172,7 @@
             "port_width": {
               "type": "number",
               "title": "Rectangular port width",
+              "description": "Longer side of the port, usually. Inside or outside of the port depends on the port fit below.",
               "default": 100.0,
               "minimum": 5.0,
               "maximum": 300.0,
@@ -1124,6 +1182,7 @@
             "port_height": {
               "type": "number",
               "title": "Rectangular port height",
+              "description": "Other side of the port, measured the same way as the width.",
               "default": 30.0,
               "minimum": 5.0,
               "maximum": 300.0,
@@ -1132,6 +1191,7 @@
             "port_fit": {
               "type": "string",
               "title": "Rectangular port fit",
+              "description": "Outer: the adapter goes into the port, so measure the port inside. Inner: the port goes into the adapter, so measure it outside.",
               "default": "inner",
               "oneOf": [
                 {
@@ -1147,6 +1207,7 @@
             "corner_radius": {
               "type": "number",
               "title": "Port corner radius (0 = sharp)",
+              "description": "Rounding of the port's corners. 0 for sharp corners, otherwise at least 0.5 mm.",
               "default": 3.0,
               "minimum": 0.0,
               "maximum": 50.0,
@@ -1155,6 +1216,7 @@
             "port_sleeve_length": {
               "type": "number",
               "title": "Port sleeve length",
+              "description": "Length of the straight rectangular part that holds the port.",
               "default": 30.0,
               "minimum": 10.0,
               "maximum": 120.0,
@@ -1163,6 +1225,7 @@
             "hose_preset": {
               "type": "string",
               "title": "Round hose preset",
+              "description": "Sets the nominal diameter. Hoses of the same name vary, so measure yours and use Custom diameter if it differs.",
               "default": "shopvac-50",
               "oneOf": [
                 {
@@ -1215,6 +1278,7 @@
             "hose_diameter": {
               "type": "number",
               "title": "Hose custom diameter",
+              "description": "Diameter where hose and part touch: the hose's inside for an outer fit, its outside for an inner fit.",
               "default": 50.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -1227,6 +1291,7 @@
             "hose_fit": {
               "type": "string",
               "title": "Hose fit",
+              "description": "Outer: the end is a plug, the hose slides over it. Inner: the end is a socket, the hose goes into it. The diameter counts where the two touch.",
               "default": "outer",
               "oneOf": [
                 {
@@ -1242,6 +1307,7 @@
             "hose_sleeve_length": {
               "type": "number",
               "title": "Hose sleeve length",
+              "description": "Length of the round part that holds the hose.",
               "default": 35.0,
               "minimum": 12.0,
               "maximum": 120.0,
@@ -1250,6 +1316,7 @@
             "transition_length": {
               "type": "number",
               "title": "Transition length (0 = shortest support-free)",
+              "description": "Length of the part that changes from rectangle to circle. 0 picks the shortest one that prints without supports.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 300.0,
@@ -1259,6 +1326,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. For an outer fit a thicker wall narrows the bore, for an inner fit it widens the outside.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 10.0,
@@ -1282,6 +1350,7 @@
             "connection_a": {
               "type": "string",
               "title": "End A connection",
+              "description": "What this end is. At least one of the two ends must be a thread.",
               "default": "thread",
               "oneOf": [
                 {
@@ -1299,6 +1368,7 @@
             "thread_a": {
               "type": "string",
               "title": "End A thread",
+              "description": "Thread sizes are names, not measured diameters: G 3/4 is about 26 mm wide. G and NPT do not fit each other.",
               "default": "g-3/4",
               "oneOf": [
                 {
@@ -1362,6 +1432,7 @@
             "gender_a": {
               "type": "string",
               "title": "End A side",
+              "description": "Male screws into the other part, female goes over it.",
               "default": "female",
               "oneOf": [
                 {
@@ -1381,6 +1452,7 @@
             "thread_length_a": {
               "type": "number",
               "title": "End A thread length (0 = auto)",
+              "description": "Length of a male thread, or depth of a female one down to its seat. 0 uses the usual length, otherwise at least 6 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 60.0,
@@ -1393,6 +1465,7 @@
             "hose_a": {
               "type": "number",
               "title": "End A hose inside diameter",
+              "description": "Inside diameter of the hose, as printed on it. A 1/2\" garden hose is about 13 mm.",
               "default": 13.0,
               "minimum": 4.0,
               "maximum": 50.0,
@@ -1405,6 +1478,7 @@
             "connection_b": {
               "type": "string",
               "title": "End B connection",
+              "description": "What this end is. At least one of the two ends must be a thread.",
               "default": "barb",
               "oneOf": [
                 {
@@ -1422,6 +1496,7 @@
             "thread_b": {
               "type": "string",
               "title": "End B thread",
+              "description": "Thread sizes are names, not measured diameters: G 3/4 is about 26 mm wide. G and NPT do not fit each other.",
               "default": "g-1/2",
               "oneOf": [
                 {
@@ -1485,6 +1560,7 @@
             "gender_b": {
               "type": "string",
               "title": "End B side",
+              "description": "Male screws into the other part, female goes over it.",
               "default": "male",
               "oneOf": [
                 {
@@ -1504,6 +1580,7 @@
             "thread_length_b": {
               "type": "number",
               "title": "End B thread length (0 = auto)",
+              "description": "Length of a male thread, or depth of a female one down to its seat. 0 uses the usual length, otherwise at least 6 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 60.0,
@@ -1516,6 +1593,7 @@
             "hose_b": {
               "type": "number",
               "title": "End B hose inside diameter",
+              "description": "Inside diameter of the hose, as printed on it. A 1/2\" garden hose is about 13 mm.",
               "default": 13.0,
               "minimum": 4.0,
               "maximum": 50.0,
@@ -1528,6 +1606,7 @@
             "clearance": {
               "type": "number",
               "title": "Thread clearance per side (not NPT)",
+              "description": "Gap added all around the thread. Increase it if the thread is too tight. NPT is tapered and keeps its nominal size.",
               "default": 0.2,
               "minimum": 0.0,
               "maximum": 0.4,
@@ -1538,6 +1617,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thinnest wall between the bore and the threads or barbs. A thicker wall narrows the bore.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 10.0,
@@ -1546,6 +1626,7 @@
             "bore": {
               "type": "number",
               "title": "Bore (0 = widest)",
+              "description": "Diameter of the way through. 0 takes the widest one that keeps the wall thickness.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 60.0,
@@ -1554,6 +1635,7 @@
             "hex_size": {
               "type": "number",
               "title": "Hex across flats (0 = auto)",
+              "description": "Size of the hexagon for your spanner. 0 takes the smallest that fits around both ends.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 120.0,
@@ -1562,6 +1644,7 @@
             "barbs": {
               "type": "integer",
               "title": "Barbs per hose end",
+              "description": "Rings that hold the hose. More rings make the hose end longer.",
               "default": 3,
               "minimum": 1,
               "maximum": 6
