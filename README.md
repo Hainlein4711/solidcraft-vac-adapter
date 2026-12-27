@@ -87,6 +87,10 @@ Threads are cut as real geometry, ready to print. The defaults make a `G 3/4` fe
 |---|---|---|
 | ![Hose elbow](images/elbow.png) | ![Y-splitter](images/y-splitter.png) | ![Dust cap](images/dust-cap.png) |
 
+## Ready-made model
+
+Need exactly 35 mm to 50 mm? The [35 mm to 50 mm Vacuum Adapter, 45° Elbow & Pipe Clamp](https://workshop.solidcraft.io/model/hainlein/35-mm-to-50-mm-vacuum-adapter-45-elbow-pipe-clamp) on the Workshop is ready to download, without the plugin. For any other size, use the tools above.
+
 ## Works well with
 
 - **[Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets)** — Clamp hoses and dust pipes to benches or walls using parametric U-saddles.
