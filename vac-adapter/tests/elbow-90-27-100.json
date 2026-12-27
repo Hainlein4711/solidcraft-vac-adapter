@@ -1,0 +1,5 @@
+{
+  "entry": "elbow",
+  "params": {"preset_a": "festool-d27", "preset_b": "dust-100", "angle": "90"},
+  "expect": { "model": { "body_count": 1, "total": { "volume_mm3": 125417 } }, "tolerance": 0.001 }
+}

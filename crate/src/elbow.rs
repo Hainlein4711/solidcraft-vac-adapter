@@ -1,8 +1,9 @@
 use serde_json::{Value, json};
 
 use crate::common::{
-    PlanError, Step, choice, cone_axis_step, cylinder_axis_step, cylinder_step, field, number,
-    round,
+    NO_BODY, PlanError, SKETCH_CREATE, Step, choice, cone_axis_step, cone_step, cylinder_axis_step,
+    cylinder_step, field, number,
+    round, sketch_ref,
 };
 use crate::presets::{FITS, PRESETS, resolve_diameter};
 
@@ -79,115 +80,178 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     })
 }
 
-pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
-    let (od_a_tip, od_a_base, id_a_tip, id_a_base) = end_dims(r.dia_a, &r.fit_a, r.wall, r.taper);
-    let (od_b_tip, od_b_base, id_b_tip, id_b_base) = end_dims(r.dia_b, &r.fit_b, r.wall, r.taper);
+/// Radius of the bend's inner side: how far a hose cuff over one end stays clear of the other end.
+const INNER_BEND: f64 = 5.0;
 
-    let max_od = od_a_base.max(od_b_base);
-    let reach = round(max_od / 2.0);
-    let cx = round(origin_x + reach);
-    let cy = reach;
+/// Heights and radii of the elbow. The lower port widens or narrows to the upper port's size on the
+/// vertical leg, so the bend and the angled leg have one size and both sleeves stay free.
+struct Layout {
+    /// Bottom of the transition's bore and of its outside. Both lean 45°; the shift between them
+    /// keeps the wall at full thickness.
+    bore_z: f64,
+    outside_z: f64,
+    /// Height of each transition cone, 0 when both ends have the same size.
+    cone: f64,
+    /// Where the bend starts.
+    bend_z: f64,
+    /// Radius of the bend's centre line.
+    bend_radius: f64,
+}
+
+fn layout(r: &Request, od_a: f64, od_b: f64) -> Layout {
+    // Outside and bore step by the same amount: every end is a wall and a half taper thick at its base.
+    let step = (od_b - od_a) / 2.0;
+    let cone = round(step.abs());
+    let shift = if cone > 0.0 {
+        r.wall * 22.5_f64.to_radians().tan()
+    } else {
+        0.0
+    };
+    let (bore_shift, outside_shift) = if step > 0.0 { (shift, 0.0) } else { (0.0, shift) };
+    Layout {
+        bore_z: round(r.sleeve_length + bore_shift),
+        outside_z: round(r.sleeve_length + outside_shift),
+        cone,
+        bend_z: round(r.sleeve_length + shift + cone),
+        bend_radius: round(od_b / 2.0 + INNER_BEND),
+    }
+}
+
+/// A circle on the bend's lower end, turned about the bend's axis.
+fn bend_steps(sketch: usize, c: [f64; 2], diameter: f64, r: &Request, l: &Layout, op: &str) -> [Step; 4] {
+    let sketching = |command: &'static str, params: Value| Step {
+        command,
+        params,
+        part: NO_BODY,
+        creates: false,
+    };
+    [
+        sketching(SKETCH_CREATE, json!({"plane": "XY", "offset": l.bend_z})),
+        sketching(
+            "sketch.circle.center",
+            json!({"center": c, "diameter": round(diameter)}),
+        ),
+        sketching("sketch.finish", json!({})),
+        Step {
+            command: "solid.revolve",
+            params: json!({
+                "sketch": sketch_ref(sketch),
+                "axis": {"origin": [round(c[0] + l.bend_radius), c[1], l.bend_z], "dir": [0.0, 1.0, 0.0]},
+                "angle": r.angle_deg,
+                "operation": op,
+            }),
+            part: 0,
+            creates: false,
+        },
+    ]
+}
+
+pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
+    let (od_a_tip, od_a, id_a_tip, id_a_base) = end_dims(r.dia_a, &r.fit_a, r.wall, r.taper);
+    let (od_b_tip, od_b, id_b_tip, id_b_base) = end_dims(r.dia_b, &r.fit_b, r.wall, r.taper);
+    let id_a = id_a_tip.min(id_a_base);
+    let id_b = id_b_tip.min(id_b_base);
+    let l = layout(r, od_a, od_b);
+
+    let reach = round(od_a.max(od_b) / 2.0);
+    let c = [round(origin_x + reach), reach];
+    let at = |z: f64| [c[0], c[1], z];
     let rad = r.angle_deg.to_radians();
     let dir = [round(rad.sin()), 0.0, round(rad.cos())];
-
-    let z_elbow = round(r.sleeve_length + max_od * 0.45);
-    let overlap = round(max_od * 0.48);
+    // Where the bend ends and the angled sleeve starts
+    let b_start = [
+        round(c[0] + l.bend_radius * (1.0 - rad.cos())),
+        c[1],
+        round(l.bend_z + l.bend_radius * rad.sin()),
+    ];
     let mut out = Vec::new();
 
-    // Lower vertical leg (Z = 0 .. z_elbow + overlap)
-    out.push(cylinder_step(
-        0,
-        true,
-        Some(BODY),
-        [cx, cy, 0.0],
-        od_a_base,
-        round(z_elbow + overlap * 0.45),
-        None,
-    ));
-    if (od_a_base - od_a_tip).abs() > 1e-6 {
-        // Tapered outer sleeve at bottom
-        out.push(cone_axis_step(
-            0,
-            [cx, cy, 0.0],
-            od_a_tip,
-            od_a_base,
-            r.sleeve_length,
-            None,
-            "join",
-        ));
+    // Lower sleeve, transition, bend and angled sleeve
+    if od_a - od_a_tip > 1e-6 {
+        out.push(Step {
+            command: "solid.cone",
+            params: json!({
+                "base": at(0.0),
+                "diameter": od_a_tip,
+                "top_diameter": od_a,
+                "height": r.sleeve_length,
+                "body_name": BODY,
+            }),
+            part: 0,
+            creates: true,
+        });
+        if l.outside_z > r.sleeve_length {
+            out.push(cylinder_step(
+                0,
+                false,
+                None,
+                at(r.sleeve_length),
+                od_a,
+                l.outside_z - r.sleeve_length,
+                Some("join"),
+            ));
+        }
+    } else {
+        out.push(cylinder_step(0, true, Some(BODY), at(0.0), od_a, l.outside_z, None));
     }
-
-    // Angled upper leg starting slightly behind elbow center for seamless miter overlap
-    let b_start = [
-        round(cx - dir[0] * overlap * 0.55),
-        cy,
-        round(z_elbow - dir[2] * overlap * 0.55),
-    ];
-    let b_len = round(r.sleeve_length + overlap * 0.55);
-    out.push(cylinder_axis_step(
-        0,
-        b_start,
-        od_b_base,
-        b_len,
-        dir,
-        "join",
-    ));
-    if (od_b_base - od_b_tip).abs() > 1e-6 {
-        let tip_start = [
-            round(cx + dir[0] * overlap * 0.1),
-            cy,
-            round(z_elbow + dir[2] * overlap * 0.1),
-        ];
-        out.push(cone_axis_step(
-            0,
-            tip_start,
-            od_b_base,
-            od_b_tip,
-            r.sleeve_length,
-            Some(dir),
-            "join",
-        ));
+    if l.cone > 0.0 {
+        out.push(cone_step(0, at(l.outside_z), od_a, od_b, l.cone, "join"));
+        let top = round(l.outside_z + l.cone);
+        if l.bend_z > top {
+            out.push(cylinder_step(0, false, None, at(top), od_b, l.bend_z - top, Some("join")));
+        }
     }
+    out.extend(bend_steps(0, c, od_b, r, &l, "join"));
+    out.push(cone_or_cylinder(b_start, od_b, od_b_tip, r.sleeve_length, dir));
 
-    // Lower vertical bore cut
-    let id_a_min = id_a_tip.min(id_a_base);
+    // Bore: the same pieces, cut through both ends
     out.push(cylinder_step(
         0,
         false,
         None,
-        [cx, cy, -OVERRUN],
-        id_a_min,
-        round(z_elbow + overlap * 0.35 + OVERRUN),
+        at(-OVERRUN),
+        id_a,
+        l.bore_z + OVERRUN,
         Some("cut"),
     ));
-
-    // Upper angled bore cut
-    let id_b_min = id_b_tip.min(id_b_base);
-    let bore_b_start = [
-        round(cx - dir[0] * overlap * 0.3),
-        cy,
-        round(z_elbow - dir[2] * overlap * 0.3),
-    ];
+    if l.cone > 0.0 {
+        out.push(cone_step(0, at(l.bore_z), id_a, id_b, l.cone, "cut"));
+        let top = round(l.bore_z + l.cone);
+        if l.bend_z > top {
+            out.push(cylinder_step(0, false, None, at(top), id_b, l.bend_z - top, Some("cut")));
+        }
+    }
+    out.extend(bend_steps(1, c, id_b, r, &l, "cut"));
     out.push(cylinder_axis_step(
         0,
-        bore_b_start,
-        id_b_min,
-        // The outer cone of a tapered end starts 0.1 overlap past the elbow's centre.
-        round(r.sleeve_length + overlap * 0.4 + OVERRUN),
+        b_start,
+        id_b,
+        r.sleeve_length + OVERRUN,
         dir,
         "cut",
     ));
-
     out
 }
 
+/// The angled sleeve's outside: a cone when it tapers.
+fn cone_or_cylinder(base: [f64; 3], od: f64, od_tip: f64, length: f64, dir: [f64; 3]) -> Step {
+    if od - od_tip > 1e-6 {
+        cone_axis_step(0, base, od, od_tip, length, Some(dir), "join")
+    } else {
+        cylinder_axis_step(0, base, od, length, dir, "join")
+    }
+}
+
 pub fn reply(r: &Request, body: &str) -> Value {
+    let printing = if r.angle_deg < 60.0 {
+        "45° elbow prints upright on Z = 0 without supports."
+    } else {
+        "90° elbow prints upright on Z = 0; the horizontal end needs supports."
+    };
     json!({
         "body": body,
         "angle_deg": r.angle_deg,
-        "notes": [
-            "45° elbow prints upright on Z = 0 without supports.",
-        ],
+        "notes": [printing],
     })
 }
 
@@ -204,27 +268,66 @@ mod tests {
         }
     }
 
-    #[test]
-    fn the_angled_bore_runs_past_every_part_of_its_end() {
+    fn all_sizes() -> Vec<Request> {
+        let mut out = Vec::new();
         for angle in ["45", "90"] {
-            for fit in ["outer", "inner"] {
-                let r = request(&json!({"angle": angle, "fit_b": fit})).unwrap();
-                let s = steps(&r, 0.0);
-                let bore = s.last().unwrap();
-                let axis = &bore.params["axis"];
-                // how far a step reaches along the angled leg
-                let end = |p: &Value| {
-                    (0..3)
-                        .map(|i| p["base"][i].as_f64().unwrap() * axis[i].as_f64().unwrap())
-                        .sum::<f64>()
-                        + p["height"].as_f64().unwrap()
-                };
-                for joined in s
-                    .iter()
-                    .filter(|x| x.params["operation"] == "join" && x.params["axis"] == *axis)
-                {
-                    assert!(end(&bore.params) > end(&joined.params) + 0.5, "{angle} {fit}");
+            for (a, b) in [(35.0, 35.0), (100.0, 27.0), (27.0, 100.0), (150.0, 10.0), (10.0, 150.0)] {
+                for (fit_a, fit_b) in [("outer", "outer"), ("inner", "outer"), ("outer", "inner")] {
+                    out.push(
+                        request(&json!({
+                            "preset_a": "custom", "diameter_a": a, "fit_a": fit_a,
+                            "preset_b": "custom", "diameter_b": b, "fit_b": fit_b,
+                            "angle": angle,
+                        }))
+                        .unwrap(),
+                    );
                 }
+            }
+        }
+        out
+    }
+
+    fn num(v: &Value) -> f64 {
+        v.as_f64().unwrap()
+    }
+
+    #[test]
+    fn the_bore_runs_past_both_ends() {
+        for r in all_sizes() {
+            let s = steps(&r, 0.0);
+            let cuts: Vec<_> = s.iter().filter(|x| x.params["operation"] == "cut").collect();
+            assert!(num(&cuts[0].params["base"][2]) < -0.5, "{r:?}");
+            let bore = &cuts.last().unwrap().params;
+            assert!(num(&bore["height"]) > r.sleeve_length + 0.5, "{r:?}");
+        }
+    }
+
+    #[test]
+    fn both_sleeves_stay_free_of_the_rest() {
+        for r in all_sizes() {
+            let (_, od_a, ..) = end_dims(r.dia_a, &r.fit_a, r.wall, r.taper);
+            let (_, od_b, ..) = end_dims(r.dia_b, &r.fit_b, r.wall, r.taper);
+            let l = layout(&r, od_a, od_b);
+            assert!(l.bore_z >= r.sleeve_length && l.outside_z >= r.sleeve_length, "{r:?}");
+            // The lowest point of the angled sleeve is above the lower sleeve
+            let rad = r.angle_deg.to_radians();
+            let lowest = l.bend_z + l.bend_radius * rad.sin() - od_b / 2.0 * rad.sin();
+            assert!(lowest > r.sleeve_length, "{r:?}");
+        }
+    }
+
+    #[test]
+    fn the_transition_leans_45_degrees_at_full_wall_thickness() {
+        for r in all_sizes() {
+            let (_, od_a, id_a_tip, id_a) = end_dims(r.dia_a, &r.fit_a, r.wall, r.taper);
+            let (_, od_b, id_b_tip, id_b) = end_dims(r.dia_b, &r.fit_b, r.wall, r.taper);
+            let l = layout(&r, od_a, od_b);
+            let bore_step = (id_b.min(id_b_tip) - id_a.min(id_a_tip)) / 2.0;
+            assert!((bore_step - (od_b - od_a) / 2.0).abs() < 1e-6, "{r:?}");
+            assert!((bore_step.abs() - l.cone).abs() < 1e-6, "{r:?}");
+            if l.cone > 0.0 {
+                let across = (od_a - id_a.min(id_a_tip)) / 2.0 + (l.outside_z - l.bore_z).abs();
+                assert!(across * std::f64::consts::FRAC_1_SQRT_2 >= r.wall - 1e-6, "{r:?}");
             }
         }
     }
