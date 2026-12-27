@@ -21,7 +21,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | Tool | Description |
 |---|---|
 | `vac-adapter.coupler` | Tapered round-to-round hose coupler / reducer with presets (`Festool D27/D36`, `Makita 28`, `32`, `35`, `38`, `HT-40`, `50`, `63.5`, `100 mm`, or custom), outer/inner fit selection, optional center grip collar, and support-free 45° transitions. |
-| `vac-adapter.elbow` | Parametric `45°` or `90°` mitered hose elbow with independent port presets and fits. |
+| `vac-adapter.elbow` | Parametric `45°` or `90°` hose elbow with independent port presets and fits. Different sizes meet in a 45° cone below a round bend, and both sleeves keep their full length. |
 | `vac-adapter.y-splitter` | 1-to-2 dust-extraction Y-splitter (`25°`–`45°`) printable upright without supports. |
 | `vac-adapter.rect-to-round` | Transition from a flat rectangular port (table saw, bandsaw, floor nozzle) to a round hose: an exact loft with a lofted bore, sleeves at both ends, printable upright with the rectangular port on `Z = 0`. |
 | `vac-adapter.dust-cap` | Tapered blind cap or plug for unused dust ports with optional pull-tab handle. |
