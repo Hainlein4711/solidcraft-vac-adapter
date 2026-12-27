@@ -8,6 +8,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/vac_adapter.wasm -o vac-adapter/vac-adapter.wasm
 "$CLI" plugin check vac-adapter
 "$CLI" plugin test vac-adapter --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs vac-adapter
 rm -f vac-adapter.zip
 (cd vac-adapter && zip -rq ../vac-adapter.zip plugin.json vac-adapter.wasm icons choices)
 echo "done: vac-adapter.zip"
