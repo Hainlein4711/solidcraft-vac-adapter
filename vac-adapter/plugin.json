@@ -1,14 +1,15 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "min_host_version": "0.68.0",
   "description": "Parametric vacuum, dust-extraction and hose adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, blast gates, and threaded pipe adapters (G, NPT, garden hose, hose barb).",
   "capabilities": [
     "commands@0.2",
     "user-storage@0.1",
     "storage@0.1",
-    "dialog@0.1"
+    "dialog@0.1",
+    "forms@0.1"
   ],
   "runtime": {
     "module": "vac-adapter.wasm",
@@ -47,6 +48,7 @@
           "blast-gate",
           "dust-cap",
           "pipe-adapter",
+          "edit-last",
           "save-defaults"
         ],
         "icon": "icons/vac-adapter.svg"
@@ -1713,6 +1715,18 @@
           }
         },
         "dialog_hook": true
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
       }
     ],
     "data_format": 1

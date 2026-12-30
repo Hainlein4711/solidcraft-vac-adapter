@@ -17,7 +17,7 @@ mod y_splitter;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
-    use craft::plugin::{storage, user_storage};
+    use craft::plugin::{forms, storage, user_storage};
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::entry::Guest;
@@ -66,14 +66,16 @@ mod component {
             "y-splitter" => run_y_splitter(&params),
             "rect-to-round" => run_rect_to_round(&params),
             "pipe-adapter" => run_pipe_adapter(&params),
+            "edit-last" => run_edit_last(),
             "save-defaults" => run_save_defaults(&params),
             other => Err(invalid("entry", format!("unknown entry: {other}"))),
         };
         if let Ok(ref reply_str) = result
-            && entry != "save-defaults"
+            && !matches!(entry, "save-defaults" | "edit-last")
         {
             let _ = commands::run("view.fit", "{}");
-            let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
+            let saved = json!({ "entry": entry, "params": params });
+            let _ = storage::put_blob("last_run.json", saved.to_string().as_bytes(), false, false);
             if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
                 && let Some(obj) = v.as_object_mut()
             {
@@ -93,6 +95,41 @@ mod component {
         let saved = defaults::to_store(params).map_err(from_plan)?;
         user_storage::set(defaults::KEY, &saved.to_string())?;
         Ok(json!({"saved": true, "defaults": saved}).to_string())
+    }
+
+    fn run_edit_last() -> Result<String, PluginError> {
+        let Ok(bytes) = storage::get_blob(None, "last_run.json", 0, 1_048_576) else {
+            return Err(invalid(
+                "edit-last",
+                "no previous part found in this design yet: create a part first",
+            ));
+        };
+        if bytes.is_empty() {
+            return Err(invalid(
+                "edit-last",
+                "no previous part found in this design yet: create a part first",
+            ));
+        }
+        let text = String::from_utf8(bytes)
+            .map_err(|e| invalid("edit-last", format!("invalid stored UTF-8: {e}")))?;
+        let saved: Value = serde_json::from_str(&text)
+            .map_err(|e| invalid("edit-last", format!("invalid stored JSON: {e}")))?;
+        let entry = saved
+            .get("entry")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| invalid("edit-last", "stored run has no entry name"))?;
+        let params = saved.get("params").cloned().unwrap_or_else(|| json!({}));
+        match forms::open(entry, &params.to_string()) {
+            Ok(()) => Ok(json!({"opened": true, "entry": entry, "params": params}).to_string()),
+            Err(_) => Ok(json!({
+                "opened": false,
+                "entry": entry,
+                "params": params,
+                "note": "Run Edit Last Part interactively in SolidCraft to reopen the pre-filled dialog."
+            })
+            .to_string()),
+        }
     }
 
     fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
