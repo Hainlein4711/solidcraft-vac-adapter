@@ -96,13 +96,28 @@ pub fn patches(entry: &str, saved: &Value) -> Value {
             continue;
         };
         let patch = if accepts(entry, target, value) {
-            json!({ "default": value, "hint": "From your saved defaults." })
+            json!({ "default": value, "hint": format!("Your saved default: {} mm.", value.as_f64().unwrap_or_default()) })
         } else {
             json!({ "hint": "Your saved default is outside this tool's range." })
         };
         out.insert((*target).to_string(), patch);
     }
     Value::Object(out)
+}
+
+/// `values` of `entry` with the saved default in each field that still has the tool's own.
+pub fn with_saved(entry: &str, values: &Value, saved: &Value) -> Value {
+    let mut out = values.clone();
+    for (key, _, target) in USES.iter().filter(|(_, e, _)| *e == entry) {
+        let untouched = values.get(*target).is_none_or(|v| {
+            DEFAULTS.iter().any(|(e, k, own)| *e == entry && k == target && v.as_f64() == Some(*own))
+        });
+        let saved = saved.get(*key).filter(|v| v.as_f64() != Some(0.0) && accepts(entry, target, v));
+        if let Some(value) = saved.filter(|_| untouched) {
+            out[*target] = value.clone();
+        }
+    }
+    out
 }
 
 #[cfg(test)]

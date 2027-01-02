@@ -31,6 +31,10 @@ pub struct Rect {
 }
 
 impl Rect {
+    pub fn area(&self) -> f64 {
+        self.width * self.height - (4.0 - std::f64::consts::PI) * self.radius * self.radius
+    }
+
     /// The largest radial distance between this outline and a centred circle of `diameter`,
     /// taken at the points the loft pairs up: the side middles, the corner arcs' ends and the
     /// corner arcs' middles. The loft's walls lean at most this far over the transition.

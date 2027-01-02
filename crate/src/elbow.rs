@@ -80,6 +80,16 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     })
 }
 
+impl Request {
+    /// The narrowest bore diameter at the lower and the upper port.
+    pub fn bores(&self) -> [f64; 2] {
+        [(self.dia_a, &self.fit_a), (self.dia_b, &self.fit_b)].map(|(dia, fit)| {
+            let (_, _, tip, base) = end_dims(dia, fit, self.wall, self.taper);
+            tip.min(base)
+        })
+    }
+}
+
 /// Radius of the bend's inner side: how far a hose cuff over one end stays clear of the other end.
 const INNER_BEND: f64 = 5.0;
 

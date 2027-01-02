@@ -29,7 +29,21 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
 | `vac-adapter.pipe-adapter` | Adapter between two pipe threads, or a pipe thread and a hose barb: `G` (BSPP) and `NPT` from `1/8` to `1`, the US garden hose thread `3/4-11.5`, each male or female, with a hex grip and a bore through the part. |
 | `vac-adapter.edit-last` | **Edit Last Part** — Reopens the dialog of the last created vacuum adapter pre-filled with its previous parameters. |
-| `vac-adapter.save-defaults` | **Save Defaults** | Saves your wall thickness, custom hose diameter, blast-gate slide clearance and thread clearance. The other tools start with these values in every design; a value outside a tool's range is skipped there. |
+| `vac-adapter.save-defaults` | **Save Defaults** — Saves your wall thickness, custom hose diameter, blast-gate slide clearance and thread clearance. The other tools start with these values in every design; a value outside a tool's range is skipped there. |
+
+### Flow section in the dialog
+
+New in 0.7.0. While you set up a part, its dialog shows the bore you get, below **Wall thickness** (for the pipe adapter below **Bore (0 = widest)**):
+
+| Tool | Shown |
+|---|---|
+| `coupler`, `elbow`, `flange` | Diameter and area of the narrowest bore, and which end has it if the two differ. |
+| `y-splitter` | The main bore, one branch's bore, and both branches together as a share of the main bore. |
+| `rect-to-round` | The area of the rectangular port's bore and of the hose's bore. |
+| `blast-gate` | The housing's bore, without the paddle. |
+| `pipe-adapter` | The bore through the part. |
+
+The values follow exactly from the part's dimensions. They are areas, not a pressure drop, which also depends on your air flow. A dust cap has no bore and shows nothing.
 
 ### Rectangular-to-round transition
 

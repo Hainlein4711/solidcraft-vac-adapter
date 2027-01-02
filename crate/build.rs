@@ -1,4 +1,4 @@
-//! Writes the titles, ranges and choices of every entry's fields from plugin.json into `titles.rs`
+//! Writes the titles, ranges, defaults and choices of every entry's fields from plugin.json into `titles.rs`
 //! and `fields.rs`, so an error message names a field the way the dialog does and saved defaults
 //! stay in range.
 
@@ -16,6 +16,7 @@ fn main() {
     let entries = manifest.pointer("/runtime/entries").and_then(Value::as_array);
     let mut rows = String::new();
     let mut ranges = String::new();
+    let mut defaults = String::new();
     let mut choices = String::new();
     for entry in entries.into_iter().flatten() {
         let name = entry["name"].as_str().expect("entry name");
@@ -31,6 +32,9 @@ fn main() {
             if let (Some(min), Some(max)) = (schema["minimum"].as_f64(), schema["maximum"].as_f64()) {
                 ranges.push_str(&format!("    ({name:?}, {key:?}, {min:?}, {max:?}),\n"));
             }
+            if let Some(default) = schema["default"].as_f64() {
+                defaults.push_str(&format!("    ({name:?}, {key:?}, {default:?}),\n"));
+            }
             for choice in schema["oneOf"].as_array().into_iter().flatten() {
                 if let Some(value) = choice["const"].as_str() {
                     choices.push_str(&format!("    ({name:?}, {key:?}, {value:?}),\n"));
@@ -42,6 +46,7 @@ fn main() {
     let limits = format!(
         "use crate::host::TITLES;\n\n\
          const RANGES: &[(&str, &str, f64, f64)] = &[\n{ranges}];\n\n\
+         const DEFAULTS: &[(&str, &str, f64)] = &[\n{defaults}];\n\n\
          const CHOICES: &[(&str, &str, &str)] = &[\n{choices}];\n"
     );
     let out = env::var("OUT_DIR").expect("OUT_DIR");

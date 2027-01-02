@@ -66,6 +66,14 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     })
 }
 
+impl Request {
+    /// The bore diameters of the main port and of each branch.
+    pub fn bores(&self) -> [f64; 2] {
+        [(self.main_dia, &self.main_fit), (self.branch_dia, &self.branch_fit)]
+            .map(|(dia, fit)| pipe_od_id(dia, fit, self.wall).1)
+    }
+}
+
 pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     let (main_od, main_id) = pipe_od_id(r.main_dia, &r.main_fit, r.wall);
     let (br_od, br_id) = pipe_od_id(r.branch_dia, &r.branch_fit, r.wall);

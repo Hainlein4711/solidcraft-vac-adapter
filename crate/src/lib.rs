@@ -6,6 +6,7 @@ mod coupler;
 mod dust_cap;
 mod elbow;
 mod flange;
+mod flow;
 mod defaults;
 mod host;
 mod pipe_adapter;
@@ -29,6 +30,7 @@ mod component {
     use crate::dust_cap;
     use crate::elbow;
     use crate::flange;
+    use crate::flow;
     use crate::defaults;
     use crate::host::commands;
     use crate::pipe_adapter;
@@ -45,12 +47,16 @@ mod component {
     }
 
     impl dialog_provider::Guest for Plugin {
-        fn update_fields(entry: String, _values: String) -> Result<String, PluginError> {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
             let saved = match user_storage::get(defaults::KEY)? {
                 Some(text) => parse(&text)?,
                 None => Value::Null,
             };
-            Ok(defaults::patches(&entry, &saved).to_string())
+            let mut patches = defaults::patches(&entry, &saved);
+            if let Some(patches) = patches.as_object_mut() {
+                flow::add(&entry, &parse(&values)?, &saved, patches);
+            }
+            Ok(patches.to_string())
         }
     }
 
