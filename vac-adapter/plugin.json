@@ -1,7 +1,7 @@
 {
   "id": "vac-adapter",
   "name": "Vac Adapter",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "min_host_version": "0.68.0",
   "description": "Parametric vacuum, dust-extraction and hose adapters: couplers, reducers, rectangular-to-round port transitions, 45°/90° elbows, Y-splitters, dust caps, wall flanges, blast gates, and threaded pipe adapters (G, NPT, garden hose, hose barb).",
   "capabilities": [
@@ -589,7 +589,7 @@
             "gate_thickness": {
               "type": "number",
               "title": "Paddle thickness",
-              "description": "Thickness of the sliding paddle. The slot in the housing grows with it.",
+              "description": "Thickness of the sliding paddle. Push it in to close the gate, pull it out to open it. The slot in the housing grows with it.",
               "default": 4.0,
               "minimum": 2.4,
               "maximum": 8.0,

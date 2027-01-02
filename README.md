@@ -26,7 +26,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `vac-adapter.rect-to-round` | Transition from a flat rectangular port (table saw, bandsaw, floor nozzle) to a round hose: an exact loft with a lofted bore, sleeves at both ends, printable upright with the rectangular port on `Z = 0`. |
 | `vac-adapter.dust-cap` | Tapered blind cap or plug for unused dust ports with optional pull-tab handle. |
 | `vac-adapter.flange` | Round or square hose mounting flange with 4 bolt holes, optional 90° countersinks, 45° base reinforcement flare, and tapered hose spigot. |
-| `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + matching sliding paddle with thumb grip) placed side-by-side on `Z = 0`. |
+| `vac-adapter.blast-gate` | Two-piece printable dust-extraction blast gate (housing with side slot + solid sliding paddle with thumb grip) placed side-by-side on `Z = 0`. Push the paddle in to close the gate, pull it out to open it. Nothing holds the paddle in the slot, so it comes out if you pull it all the way. |
 | `vac-adapter.pipe-adapter` | Adapter between two pipe threads, or a pipe thread and a hose barb: `G` (BSPP) and `NPT` from `1/8` to `1`, the US garden hose thread `3/4-11.5`, each male or female, with a hex grip and a bore through the part. |
 | `vac-adapter.edit-last` | **Edit Last Part** — Reopens the dialog of the last created vacuum adapter pre-filled with its previous parameters. |
 | `vac-adapter.save-defaults` | **Save Defaults** — Saves your wall thickness, custom hose diameter, blast-gate slide clearance and thread clearance. The other tools start with these values in every design; a value outside a tool's range is skipped there. |
@@ -40,7 +40,7 @@ New in 0.7.0. While you set up a part, its dialog shows the bore you get, below 
 | `coupler`, `elbow`, `flange` | Diameter and area of the narrowest bore, and which end has it if the two differ. |
 | `y-splitter` | The main bore, one branch's bore, and both branches together as a share of the main bore. |
 | `rect-to-round` | The area of the rectangular port's bore and of the hose's bore. |
-| `blast-gate` | The housing's bore, without the paddle. |
+| `blast-gate` | The bore with the paddle pulled out. |
 | `pipe-adapter` | The bore through the part. |
 
 The values follow exactly from the part's dimensions. They are areas, not a pressure drop, which also depends on your air flow. A dust cap has no bore and shows nothing.

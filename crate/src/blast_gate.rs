@@ -156,7 +156,8 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         }
     }
 
-    // 2. Sliding paddle (Part 1) laid flat beside housing
+    // 2. Sliding paddle (Part 1) laid flat beside housing. It is solid: pushed in to the slot's end
+    // it covers the bore, pulled out it frees it.
     let px = round(origin_x + w + PART_GAP);
     let pw = round(slot_w - 2.0 * r.clearance);
     let pl = round(w + 18.0);
@@ -178,16 +179,6 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         [pw, 8.0, 6.0],
         Some("join"),
     ));
-    // Flow hole centered at back half of paddle
-    out.push(cylinder_step(
-        1,
-        false,
-        None,
-        [round(px + pw / 2.0), round(pl - w / 2.0), -OVERRUN],
-        r.bore,
-        gt + 2.0 * OVERRUN,
-        Some("cut"),
-    ));
 
     out
 }
@@ -201,7 +192,7 @@ pub fn reply(r: &Request, housing: &str, paddle: &str) -> Value {
         "clearance": r.clearance,
         "notes": [
             "Housing and paddle are placed side by side on Z = 0.",
-            "Slide the paddle into the front slot; adjust clearance if the fit is too tight.",
+            "Push the paddle in to close the gate and pull it out to open it; adjust clearance if the fit is too tight.",
         ],
     })
 }
@@ -217,5 +208,70 @@ mod tests {
         let creators: Vec<usize> = s.iter().filter(|x| x.creates).map(|x| x.part).collect();
         assert_eq!(creators, vec![0, 1]);
         assert!(s.len() <= 16);
+    }
+
+    fn numbers(step: &Step, key: &str) -> Vec<f64> {
+        step.params[key].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect()
+    }
+
+    fn size(step: &Step) -> [f64; 3] {
+        ["length", "width", "height"].map(|k| step.params[k].as_f64().unwrap())
+    }
+
+    /// The gate at the ends and the middle of every range that shapes it.
+    fn every_size() -> Vec<Request> {
+        let mut out = Vec::new();
+        for diameter in [20.0, 50.0, 150.0] {
+            for fit in FITS {
+                for wall in [1.6, 2.6, 8.0] {
+                    for gate_thickness in [2.4, 8.0] {
+                        for clearance in [0.1, 0.35, 1.0] {
+                            out.extend(request(&json!({
+                                "preset": "custom", "diameter": diameter, "fit": fit, "wall": wall,
+                                "gate_thickness": gate_thickness, "clearance": clearance,
+                            })));
+                        }
+                    }
+                }
+            }
+        }
+        assert!(out.len() > 90);
+        out
+    }
+
+    /// Slot and paddle as (corner, size), from the steps that build them.
+    fn slot_and_paddle(s: &[Step]) -> [(Vec<f64>, [f64; 3]); 2] {
+        let slot = s.iter().find(|x| x.part == 0 && x.command == "solid.box" && !x.creates).unwrap();
+        let paddle = s.iter().find(|x| x.part == 1 && x.creates).unwrap();
+        [slot, paddle].map(|x| (numbers(x, "corner"), size(x)))
+    }
+
+    #[test]
+    fn the_paddle_pushed_in_closes_the_bore() {
+        for r in every_size() {
+            let s = steps(&r, 0.0);
+            let holes: Vec<&Step> = s.iter().filter(|x| x.part == 1 && x.params["operation"] == "cut").collect();
+            assert!(holes.is_empty(), "the paddle has a hole that the bore stays open through: {r:?}");
+            let [(corner, slot), (_, paddle)] = slot_and_paddle(&s);
+            let (centre, radius) = (r.box_w / 2.0, r.bore / 2.0);
+            // Pushed in, its end stands at the slot's end; sideways it may sit off by the clearance.
+            let rear = corner[1] + slot[1];
+            assert!(rear - (centre + radius) >= 5.0, "behind the bore: {r:?}");
+            assert!(rear - paddle[1] < 0.0, "the handle stays outside: {r:?}");
+            assert!(paddle[0] / 2.0 - radius - r.clearance >= 2.0, "beside the bore: {r:?}");
+        }
+    }
+
+    #[test]
+    fn the_paddle_cannot_drop_through_the_housing() {
+        for r in every_size() {
+            let [(corner, slot), (_, paddle)] = slot_and_paddle(&steps(&r, 0.0));
+            assert!(r.box_w - corner[1] - slot[1] >= 2.0, "no wall behind the slot: {r:?}");
+            assert!(paddle[0] > r.bore && paddle[0] < slot[0] && paddle[2] < slot[2], "{r:?}");
+            // Slot floor and ceiling.
+            assert!(corner[2] >= 1.0 && r.box_h - corner[2] - slot[2] >= 1.0, "{r:?}");
+            // Pulled out until the bore is free, it still sits in the slot.
+            assert!(r.box_w / 2.0 - r.bore / 2.0 >= 10.0, "{r:?}");
+        }
     }
 }

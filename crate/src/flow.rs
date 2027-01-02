@@ -44,7 +44,7 @@ fn section(entry: &str, values: &Value) -> Option<(&'static str, String)> {
         }
         "blast-gate" => {
             let r = blast_gate::request(values).ok()?;
-            ("wall", format!("Bore of the housing: {}", bore(r.bore)))
+            ("wall", format!("Bore with the paddle pulled out: {}", bore(r.bore)))
         }
         "y-splitter" => {
             let [main, branch] = y_splitter::request(values).ok()?.bores();
@@ -103,7 +103,7 @@ mod tests {
         assert_eq!(text("coupler", json!({})), "Narrowest bore: 29.95 mm (705 mm²), at end A.");
         assert_eq!(text("elbow", json!({})), "Narrowest bore: 29.95 mm (705 mm²).");
         assert_eq!(text("flange", json!({})), "Narrowest bore: 30 mm (707 mm²).");
-        assert_eq!(text("blast-gate", json!({})), "Bore of the housing: 44.8 mm (1576 mm²).");
+        assert_eq!(text("blast-gate", json!({})), "Bore with the paddle pulled out: 44.8 mm (1576 mm²).");
         assert_eq!(
             text("y-splitter", json!({})),
             "Main bore: 45.2 mm (1605 mm²). Each branch: 30.2 mm (716 mm²), both together 89 % of the main bore."
